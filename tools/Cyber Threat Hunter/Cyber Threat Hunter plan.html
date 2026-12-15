@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Threat Hunter: foundation plan</title>
+<style>
+
+
+
+:root{
+  --vf-red:#0088cc;--vf-red-deep:#6244d6;--surface:#fff;--surface-alt:#f0f0f0;
+  --ink:#000;--ink-soft:#34342b;--ink-muted:#545759;--line:#d9d9d9;--grey-dark:#25282b;
+  --red-gradient:linear-gradient(60deg,#6244d6 20%,#0088cc 100%);
+  --font-sans:Arial,sans-serif;
+  --font-light:Arial,sans-serif;
+  --s1:8px;--s2:16px;--s3:24px;--margin:35px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--vf-red)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--margin)}
+
+/* Cover: red ground, dynamic Speechmark bleeding right */
+.cover{position:relative;background:var(--vf-red);color:#fff;overflow:hidden}
+.cover .wrap{position:relative;padding-top:72px;padding-bottom:40px;min-height:520px;display:flex;flex-direction:column}
+.cover__mark{position:absolute;right:-90px;top:-40px;width:430px;aspect-ratio:164.4/216.5;background:var(--red-gradient);
+  -webkit-mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="1001 22.6 164.4 216.5"><path fill="%23000" d="M1084.78 234.938C1045.84 235.067 1005.33 201.831 1005.15 148.463 1005.03 113.17 1024.07 79.1977 1048.41 59.0427 1072.15 39.3847 1104.67 26.7697 1134.17 26.6707 1137.97 26.6587 1141.94 26.9757 1144.37 27.7977 1118.58 33.1457 1098.05 57.1477 1098.14 84.3787 1098.15 85.2787 1098.23 86.2407 1098.32 86.6887 1141.47 97.1997 1161.06 123.24 1161.18 159.271 1161.3 195.301 1132.86 234.778 1084.78 234.938"/></svg>') center/100% 100% no-repeat;
+  mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="1001 22.6 164.4 216.5"><path fill="%23000" d="M1084.78 234.938C1045.84 235.067 1005.33 201.831 1005.15 148.463 1005.03 113.17 1024.07 79.1977 1048.41 59.0427 1072.15 39.3847 1104.67 26.7697 1134.17 26.6707 1137.97 26.6587 1141.94 26.9757 1144.37 27.7977 1118.58 33.1457 1098.05 57.1477 1098.14 84.3787 1098.15 85.2787 1098.23 86.2407 1098.32 86.6887 1141.47 97.1997 1161.06 123.24 1161.18 159.271 1161.3 195.301 1132.86 234.778 1084.78 234.938"/></svg>') center/100% 100% no-repeat}
+.cover p{color:#fff}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase;margin:0 0 var(--s2)}
+.headline{font-family:var(--font-light);font-weight:300;font-size:58px;line-height:1.05;letter-spacing:-.01em;margin:0;max-width:11.5em;text-wrap:balance;position:relative}
+.headline b{font-family:var(--font-sans);font-weight:700}
+.cover__lead{font-size:19px;line-height:1.4;max-width:30em;margin:var(--s3) 0 0;position:relative}
+.cover__foot{margin-top:auto;padding-top:48px;display:flex;justify-content:space-between;gap:var(--s2);font-size:12px;position:relative;flex-wrap:wrap}
+.cover__foot b{font-size:14px}
+
+/* Contents strip */
+.toc{background:var(--surface-alt)}
+.toc .wrap{display:flex;gap:6px 20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.toc a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.toc a:hover{color:var(--vf-red)}
+
+section{padding:56px 0 8px}
+h2{font-weight:400;font-size:32px;line-height:1.15;margin:0 0 var(--s2);text-wrap:balance}
+h2 b{color:var(--vf-red)}
+h3{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin:var(--s3) 0 var(--s1)}
+.lead{font-size:21px;line-height:1.35;margin:0 0 var(--s3);max-width:34em}
+p{margin:0 0 var(--s2);max-width:42em;color:var(--ink-soft)}
+ul,ol{margin:0 0 var(--s2);padding-left:20px;max-width:42em;color:var(--ink-soft)}
+li{margin-bottom:6px}
+.num{font-size:12px;font-weight:700;color:var(--vf-red);letter-spacing:.02em;text-transform:uppercase;margin:0 0 var(--s1)}
+
+/* Figures row */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:var(--s3) 0}
+.fig{background:#fff;padding:18px}
+.fig b{display:block;font-size:34px;line-height:1;color:var(--vf-red);font-weight:700}
+.fig span{display:block;font-size:13px;line-height:1.35;color:var(--ink-soft);margin-top:8px}
+
+/* Tables */
+.tw{overflow-x:auto;margin:var(--s2) 0 var(--s3)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;color:var(--ink-soft);min-width:560px}
+th{background:var(--surface-alt);color:var(--ink);text-align:left;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:10px 12px;vertical-align:bottom}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;white-space:nowrap}
+.tag--p1{background:var(--vf-red);color:#fff}
+.tag--p2{background:var(--grey-dark);color:#fff}
+.tag--p3{background:var(--surface-alt);color:var(--ink)}
+.tag--no{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* Callouts */
+.call{background:var(--surface-alt);padding:var(--s3);margin:var(--s3) 0;max-width:46em}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.call--red{background:var(--vf-red);color:#fff}
+.call--red p,.call--red li,.call--red h3{color:#fff}
+.call h3{margin-top:0}
+
+/* Red split */
+.split{display:grid;grid-template-columns:1fr 1fr;margin:var(--s3) 0}
+.split__red{background:var(--red-gradient);color:#fff;padding:32px var(--margin)}
+.split__red p,.split__red li{color:#fff}
+.split__red .statement{font-size:28px;line-height:1.15;font-weight:700;margin:0 0 var(--s2);color:#fff}
+.split__alt{background:var(--surface-alt);padding:32px var(--margin)}
+.split h3{margin-top:0}
+
+/* Architecture stack */
+.stack{margin:var(--s3) 0;border:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
+.layer:last-child{border-bottom:0}
+.layer__name{background:var(--surface-alt);padding:16px;font-weight:700;font-size:14px;line-height:1.3;color:var(--ink)}
+.layer__name small{display:block;font-weight:400;font-size:11px;color:var(--ink-muted);margin-top:4px;text-transform:uppercase;letter-spacing:.02em}
+.layer--hot .layer__name{background:var(--vf-red);color:#fff}
+.layer--hot .layer__name small{color:#fff}
+.layer__body{padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{border:1px solid var(--line);padding:6px 10px;font-size:13px;line-height:1.3;color:var(--ink-soft);background:#fff}
+.flow{font-size:12px;color:var(--ink-muted);margin:-8px 0 var(--s3)}
+
+/* Phases */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:var(--s3) 0}
+.phase{background:#fff;padding:18px}
+.phase:first-child{background:var(--vf-red);color:#fff}
+.phase:first-child p,.phase:first-child li{color:#fff}
+.phase h4{margin:0 0 4px;font-size:18px;line-height:1.2}
+.phase .when{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin:0 0 12px}
+.phase ul{padding-left:16px;font-size:13px;line-height:1.4;margin:0}
+.phase .gate{font-size:12px;margin:12px 0 0;padding-top:10px;border-top:1px solid currentColor;opacity:.9}
+
+/* Checklist */
+.check{list-style:none;padding:0;max-width:46em}
+.check li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+.check li>b{font-size:28px;line-height:1;color:var(--vf-red)}
+.check strong{color:var(--ink)}
+
+pre{background:var(--grey-dark);color:#fff;padding:var(--s3);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;overflow-x:auto;margin:var(--s2) 0 var(--s3);white-space:pre-wrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+
+.sources{font-size:13px}
+.sources li{margin-bottom:4px}
+footer{margin-top:56px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:var(--s2);align-items:center;min-height:60px;font-size:10px;color:var(--ink-muted);flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+footer .sp{flex:1}
+footer b{color:var(--ink);font-size:12px}
+
+@media (max-width:760px){
+  :root{--margin:20px}
+  .headline{font-size:38px}
+  .cover .wrap{padding-top:48px;min-height:440px}
+  .cover__mark{width:190px;right:-70px;top:auto;bottom:-90px}
+  .cover__lead{font-size:17px}
+  h2{font-size:26px}
+  .lead{font-size:18px}
+  .figs,.phases{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr}
+  section{padding-top:40px}
+}
+@media (max-width:460px){.phases{grid-template-columns:1fr}}
+
+/* ===== OneApp-style skin (independent programme; no operator branding) ===== */
+:root{--oa-bg:#f5f7fb;--oa-bg2:#eaeef6;--oa-card:#fff;--oa-border:#d4dce8;--oa-text:#1a2233;--oa-muted:#5a6a85;--oa-a1:#0088cc;--oa-a2:#6244d6;--oa-a3:#00a86b;--oa-grad:linear-gradient(135deg,#00d4ff,#7c5cff);
+ --red:#0088cc;--red-dark:#6244d6;--vf-red:#0088cc;--vf-red-deep:#6244d6;--accent:#0088cc;--tint:#e8f4fb;--panel:#f8fafd;--surface-alt:#eef2f8;--line:#d4dce8;
+ --ink:#1a2233;--ink-2:#2a3654;--muted:#5a6a85;--sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--font-light:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--backdrop:#0a0e1a;
+ --oa-x:0;--red-gradient:radial-gradient(ellipse at 20% 20%,rgba(124,92,255,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(0,212,255,.28),transparent 55%),#0a0e1a}
+html,body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important}
+body.oa-deck{background:#0a0e1a}
+.slide{background:var(--oa-bg) !important}
+.card,.scard,.layer-card,.lnode,.console,.callout,.tag,.ctrl button,.tbl,.opbox,.vpanel,.vtile,.xt,.chip,.mini,.jpanel,.note,.call,table{border-radius:12px !important}
+.num{border-radius:8px !important;background:var(--oa-grad) !important}
+.console{background:#060911 !important;box-shadow:0 0 24px rgba(0,212,255,.18) !important}
+.callout{border-left-color:#7c5cff !important;background:#eef2f8 !important}
+h2.head b,.vhead b{background:linear-gradient(135deg,#0088cc,#6244d6);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.slide.hero,.slide.red,.cover{background:var(--red-gradient) !important;color:#e6edf7 !important;overflow:hidden}
+.cover{position:relative}
+.slide.hero::before,.slide.red::before,.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(42,54,84,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(42,54,84,.35) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);animation:oaGrid 30s linear infinite;pointer-events:none}
+  .brand-lockup span{color:#00d4ff !important}
+@keyframes oaGrid{to{background-position:48px 48px,48px 48px}}
+.oa-radar{position:absolute;right:110px;top:50%;width:300px;height:300px;margin-top:-150px;pointer-events:none;z-index:0}
+.oa-radar i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(0,212,255,.55);animation:oaPing 3.6s ease-out infinite}
+.oa-radar i:nth-child(2){animation-delay:1.2s}.oa-radar i:nth-child(3){animation-delay:2.4s}
+.oa-radar b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#00ffa3;box-shadow:0 0 24px #00ffa3}
+.oa-radar s{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,212,255,.35),transparent 25%);animation:oaSweep 4s linear infinite}
+@keyframes oaPing{from{transform:scale(.15);opacity:1}to{transform:scale(1);opacity:0}}@keyframes oaSweep{to{transform:rotate(360deg)}}
+.xsm,.xlens,.hero-mark,.smbig,.hb,.cover__mark,.badge,.brand-lockup img,img[data-logo],img[data-badge],.tagl img{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="cover"><div class="oa-radar" aria-hidden="true"><s></s><i></i><i></i><i></i><b></b></div>
+  <div class="cover__mark" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Cyber Threat Hunter · Independent cyber resilience programme</p>
+    <h1 class="headline">Seeing the <b>breach</b> before it becomes the <b>attack</b></h1>
+    <p class="cover__lead">A standalone threat exposure platform, built by us and open to any system through its API. What the benchmark does, what it takes to build our own, and where we start on Monday.</p>
+    <div class="cover__foot">
+      <span>16 November 2026</span>
+      <b>Cyber Threat Hunter</b>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#teardown">Breachsense teardown</a>
+    <a href="#strategy">Data strategy</a>
+    <a href="#guardrails">Guardrails</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#integration">Integration</a>
+    <a href="#agents">Agents</a>
+    <a href="#scope">Scope</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#squad">Team</a>
+    <a href="#monday">Monday</a>
+    <a href="#decisions">Decisions</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <p class="num">01 · Summary</p>
+  <h2>The software is the easy half. The <b>data</b> is the product.</h2>
+  <p class="lead">Breachsense is an API-first index of stolen credentials, session tokens and leaked files, matched against the domains a customer registers and pushed out as alerts.</p>
+  <p>We can build the platform around that idea in weeks: collectors, parsers, an index, a matcher, an API and a console. What we cannot build in weeks is eight years of collected breach data. Breachsense started in 2018 and now claims tens of billions of indexed credentials. That history is the moat.</p>
+  <p>So we build our own platform end to end, and we treat Breachsense as the benchmark, not a supplier. The platform stands alone: it does not depend on a partner API gateway or any other system, and anything can plug into it through one documented API. The index is built from our own collection only, and it keeps only what belongs to registered members: our domains, our people and our subscribers.</p>
+
+  <div class="figs">
+    <div class="fig"><b>43.9bn</b><span>leaked credentials Breachsense says it has indexed</span></div>
+    <div class="fig"><b>100+</b><span>ransomware groups whose leak sites it tracks</span></div>
+    <div class="fig"><b>11</b><span>API endpoints in its public documentation</span></div>
+    <div class="fig"><b>2018</b><span>year founded, so about eight years of collection</span></div>
+  </div>
+
+  <div class="call call--red">
+    <h3>The recommendation</h3>
+    <p>Build a threat platform that stands on its own. The API is the product, the documentation is the front door, and every consumer, from a partner API gateway to an omnichannel app to a partner ecosystem, integrates the same way. The scope is South Africa: registered organisations, their people and their customers.</p>
+  </div>
+  <p>Direction confirmed on 15 November: our own platform, not Breachsense; independent of a partner API gateway but able to plug into it; a full API with a documentation layer for integrators; own collection only to start; no ownership of data about anyone outside the registered members. Name confirmed on 16 November: Cyber Threat Hunter.</p>
+  <p><b>About the name.</b> Cyber Threat Hunter hunts outward, for what attackers publish about us. It complements, and does not replace, the threat hunting a security operations team does inside our own networks.</p>
+</section>
+
+<section id="teardown">
+  <p class="num">02 · Breachsense teardown</p>
+  <h2>What they do, and what they <b>choose not to</b></h2>
+  <p>Everything here comes from their public site, documentation and methodology pages.</p>
+
+  <h3>Capabilities</h3>
+  <div class="tw"><table>
+    <tr><th>Capability</th><th>What it does</th><th>Their endpoint</th></tr>
+    <tr><td>Stealer log credentials</td><td>Usernames and passwords harvested from malware-infected devices, with malware family, device and infection details</td><td><code>/stealer</code></td></tr>
+    <tr><td>Combo lists</td><td>Plaintext username and password pairs circulating in recycled lists</td><td><code>/combo</code></td></tr>
+    <tr><td>Third-party breaches</td><td>Credentials from breached services, with weak hashes cracked to plaintext</td><td><code>/creds</code></td></tr>
+    <tr><td>Session tokens</td><td>Session cookies from infected devices, so teams know which sessions to revoke</td><td><code>/sessions</code></td></tr>
+    <tr><td>Machine identities</td><td>Leaked API keys, OAuth tokens and service account secrets</td><td><code>/nhi</code></td></tr>
+    <tr><td>Phishing captures</td><td>Credentials recovered from phishing kit infrastructure</td><td><code>/phish</code></td></tr>
+    <tr><td>Dark web and ransomware</td><td>Company data leaked or offered for sale, with threat actor and screenshot evidence</td><td><code>/darkweb</code>, <code>/radar</code></td></tr>
+    <tr><td>Leaked file search</td><td>Full-text search inside ransomware dump documents</td><td><code>/docs</code></td></tr>
+    <tr><td>Attack surface</td><td>Subdomains, assets and lookalike domains that could be used for phishing</td><td><code>/asm</code></td></tr>
+    <tr><td>Monitoring and alerts</td><td>Register domains, emails, IPs, brand keywords and watchlist terms; receive JSON webhooks or email</td><td><code>/account</code></td></tr>
+  </table></div>
+
+  <h3>How it is packaged</h3>
+  <ul>
+    <li>API first. One licence key, JSON or CSV out, one request per second with short bursts, paged results.</li>
+    <li>Alerts flow to Splunk, Microsoft Sentinel and ServiceNow, and can trigger password resets in Okta.</li>
+    <li>Every record carries provenance: where it was found and when.</li>
+    <li>Multi-tenant routing for managed service providers, so each client's alerts land in that client's queue.</li>
+    <li>Skills for AI coding assistants, so analysts can query in plain language.</li>
+    <li>Pricing is not published. It scales with monitored domains, API volume and alert speed.</li>
+  </ul>
+
+  <h3>Where the data comes from</h3>
+  <p>Their methodology page lists darknet markets, criminal forums, ransomware leak sites, infostealer channels on Telegram and IRC, paste sites, phishing kit infrastructure, third-party breach dumps, exposed databases and Certificate Transparency logs. Stealer logs are indexed within hours of appearing.</p>
+
+  <div class="call">
+    <h3>The lines they draw</h3>
+    <p>They state that they only index data attackers have already published, and that they do not buy stolen data or pay for access to private dumps. They also publish their blind spots: no code repositories, no private encrypted groups, no I2P, and an acknowledged lag between a breach and the data surfacing. We should hold the same lines, and publish ours.</p>
+  </div>
+</section>
+
+<section id="strategy">
+  <p class="num">03 · Data strategy</p>
+  <h2>Our own collection. Only <b>our own</b> data.</h2>
+  <p class="lead">We collect from public sources ourselves, and we keep only what belongs to registered members. Everything else is dropped at the door.</p>
+  <p>Two decisions made on 15 November shape this section. First, own collection only to start, with no licensed breach data. Second, we do not take ownership of data about people and organisations outside the registered members. A breach dump contains everyone. We keep only what is ours to protect.</p>
+
+  <div class="tw"><table>
+    <tr><th>Route</th><th>What it means</th><th>Verdict</th></tr>
+    <tr><td>Collect public sources ourselves</td><td>Ransomware leak posts, public Telegram channels, paste sites, published breach dumps, certificate logs. Our own freshness, our own African coverage, no vendor in the loop</td><td><span class="tag tag--p1">Core</span></td></tr>
+    <tr><td>License data to backfill history</td><td>Would load years of records about non-member people and organisations into our hands. Revisit only if a provider can deliver member-scoped data</td><td><span class="tag tag--p3">Parked</span></td></tr>
+    <tr><td>Buy or trade for private data</td><td>Paying criminals, legal exposure, reputational damage</td><td><span class="tag tag--no">Never</span></td></tr>
+  </table></div>
+
+  <h3>Match and discard</h3>
+  <p>Every incoming record passes a scope filter before it reaches the index. A record that matches the member scope is kept. A record that does not is discarded once its file has been processed. For discarded material we keep only non-personal facts about the source: its name, date, size and record counts.</p>
+  <div class="tw"><table>
+    <tr><th>In scope</th><th>What we match on</th></tr>
+    <tr><td>Member domains</td><td>Corporate and brand domains of every member</td></tr>
+    <tr><td>Our people</td><td>Employee and contractor accounts on those domains</td></tr>
+    <tr><td>Our subscribers</td><td>Customers of member organisations, matched on mobile number and registered email. Design subject to the Privacy Office</td></tr>
+    <tr><td>Our brands</td><td>Mentions of member brands on leak sites and channels, and lookalike domains</td></tr>
+    <tr><td>Critical suppliers</td><td>The leak-site post naming a supplier, as a company-level signal. Not the stolen files</td></tr>
+  </table></div>
+
+  <h3>Matching millions of customers without copying them</h3>
+  <p>The platform should not become a second copy of the subscriber base. This is my suggested approach, for the architects and the Privacy Office to challenge:</p>
+  <ul>
+    <li>Each market supplies keyed hashes of subscriber identifiers, not raw numbers or emails.</li>
+    <li>The scope filter hashes each incoming identifier with the same key and checks for a match. The key lives in a hardware-backed vault.</li>
+    <li>A hit is stored against the hash. It is resolved back to a real subscriber only inside the owning market's systems, which then decide how to warn that person.</li>
+  </ul>
+
+  <div class="call">
+    <h3>What this costs, plainly</h3>
+    <ul>
+      <li><b>The index starts empty.</b> It holds only what surfaces after we switch on. An older leak becomes visible only if it is reposted.</li>
+      <li><b>Discarded means gone.</b> If the scope grows later, through a new market, a new brand or an acquisition, there is no history waiting for it.</li>
+      <li><b>What we gain.</b> A far smaller corpus, a much less attractive target, and a data minimisation position that should make the Legal and Privacy conversation easier.</li>
+    </ul>
+  </div>
+
+  <h3>Where we can be different</h3>
+  <ul>
+    <li><b>African coverage.</b> Regional forums, local-language channels and breaches of African banks, retailers and governments are thin in global services. This is my assessment and worth testing once collection is live.</li>
+    <li><b>Subscriber protection at scale.</b> A telco can warn an exposed subscriber through channels that person already uses. Few breach services can reach the affected individual at all.</li>
+    <li><b>Open by design.</b> One API that any channel can consume. A partner API gateway can list it beside SIM swap, KYC and number verification, and an app, a fraud engine or a partner platform can call it directly without the Hub in the path.</li>
+  </ul>
+</section>
+
+<section id="guardrails">
+  <p class="num">04 · Guardrails</p>
+  <h2>We are about to hold other people's <b>passwords</b></h2>
+  <p class="lead">A breach index is a defensive tool that looks exactly like an attacker's toolkit. The difference is governance, and it has to exist before the first record lands.</p>
+
+  <div class="split">
+    <div class="split__red">
+      <p class="statement">No collection before sign-off.</p>
+      <p>Legal, the Privacy Office and cyber security leads agree the purpose, the sources and the handling rules in writing first. This is the phase 0 gate and nothing in phases 1 to 3 starts without it.</p>
+      <p>I am not a lawyer. The points on the right are the questions to take to Legal, not the answers.</p>
+    </div>
+    <div class="split__alt">
+      <h3>Questions for Legal and Privacy</h3>
+      <ul>
+        <li><b>Cybercrimes Act 19 of 2020, section 7.</b> Acquiring or possessing passwords and access codes is an offence when done unlawfully. We need a documented defensive purpose and a clear position on possession.</li>
+        <li><b>Cybercrimes Act, section 2.</b> Pulling data from misconfigured databases may count as unlawful access. Breachsense does this. We exclude it until Legal says otherwise.</li>
+        <li><b>POPIA.</b> Breached records are personal information. Each member needs a lawful basis, minimisation, retention limits and a route for data subject requests.</li>
+        <li><b>Seven other markets.</b> Each has its own data protection and cybercrime law, and cross-border transfer rules apply.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Design rules baked into the build</h3>
+  <div class="tw"><table>
+    <tr><th>Rule</th><th>What it means in practice</th></tr>
+    <tr><td>Member data only</td><td>A scope filter sits in front of the index. Records about people and organisations outside registered members are discarded, not stored.</td></tr>
+    <tr><td>Prove you own it</td><td>Nobody sees results for a domain until ownership is verified by DNS record or signed contract. This is what stops the platform being used to attack someone.</td></tr>
+    <tr><td>Passwords masked by default</td><td>Store a keyed hash for matching and a masked form for display. Plaintext reveal is a separate, logged, role-gated action, if Legal allows it at all.</td></tr>
+    <tr><td>Passive collection only</td><td>We read what is published. No purchasing, no trading, no posing as buyers, no interaction with threat actors.</td></tr>
+    <tr><td>Isolated collection enclave</td><td>Collectors run in a separate environment with no route to the corporate network. Stealer log archives are hostile files and are parsed in sandboxes.</td></tr>
+    <tr><td>Everything audited</td><td>Every query, export and reveal is logged against a named user and reviewed.</td></tr>
+    <tr><td>Retention with a reason</td><td>Raw dumps are kept only as long as parsing needs them. Leaked documents are indexed for search, not redistributed.</td></tr>
+    <tr><td>Publish our blind spots</td><td>A methodology page of our own, stating what we monitor, what we do not, and where the gaps are.</td></tr>
+  </table></div>
+</section>
+
+<section id="architecture">
+  <p class="num">05 · Architecture</p>
+  <h2>Six layers, one <b>pipeline</b>, no dependencies</h2>
+  <p>Data moves top to bottom. Each layer is a separately deployable service group, so the team can work in parallel from week one. Technology names are my suggested defaults for the architects to challenge.</p>
+
+  <div class="stack">
+    <div class="layer layer--hot">
+      <div class="layer__name">1 · Collection<small>isolated enclave</small></div>
+      <div class="layer__body">
+        <span class="chip">Source adapter interface</span><span class="chip">Ransomware leak-site crawler (Tor)</span><span class="chip">Public Telegram channel monitor</span><span class="chip">Paste site monitor</span><span class="chip">Certificate Transparency watcher</span><span class="chip">Source registry and health checks</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">2 · Quarantine and parsing<small>sandboxed workers</small></div>
+      <div class="layer__body">
+        <span class="chip">Raw object store</span><span class="chip">Archive unpacking in sandboxes</span><span class="chip">Stealer log parsers</span><span class="chip">Combo list parser</span><span class="chip">Breach dump normaliser</span><span class="chip">Secret and token detector</span><span class="chip">Deduplication</span><span class="chip">Scope filter: keep ours, discard the rest</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">3 · Index<small>the corpus</small></div>
+      <div class="layer__body">
+        <span class="chip">Columnar store for credential lookups (ClickHouse)</span><span class="chip">Full-text search for leaked documents (OpenSearch)</span><span class="chip">Field-level encryption</span><span class="chip">Provenance on every record</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">4 · Matching and alerting<small>the value</small></div>
+      <div class="layer__body">
+        <span class="chip">Scope registry: domains, people, subscriber hashes, brand terms</span><span class="chip">Stream matcher on new records (Kafka or Redpanda)</span><span class="chip">Severity scoring</span><span class="chip">Alert deduplication</span><span class="chip">Webhook and email delivery</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">5 · Integration<small>the product surface</small></div>
+      <div class="layer__body">
+        <span class="chip">REST API on an OpenAPI contract</span><span class="chip">Documentation portal</span><span class="chip">Sandbox</span><span class="chip">Signed webhooks</span><span class="chip">Event stream</span><span class="chip">SDKs</span><span class="chip">MCP server for agents</span><span class="chip">Analyst console, built on the same API</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">6 · Governance<small>across everything</small></div>
+      <div class="layer__body">
+        <span class="chip">Ownership verification</span><span class="chip">Tenant isolation</span><span class="chip">Role-based access</span><span class="chip">Audit log</span><span class="chip">Retention jobs</span><span class="chip">Key management</span><span class="chip">Data subject request handling</span>
+      </div>
+    </div>
+  </div>
+  <p class="flow">Flow: source → raw quarantine → parsed record → scope filter → index → match against registered assets → alert → response.</p>
+
+  <h3>The record every source normalises to</h3>
+<pre>{
+  "id":            "rec_…",
+  "type":          "stealer | combo | breach | session | secret | leak_post | document",
+  "identifier":    "user@example.co.za",
+  "domain":        "example.co.za",
+  "scope":         "domain | employee | subscriber | brand | supplier",
+  "market":        "ZA",
+  "secret_masked": "Su*****23",
+  "secret_hmac":   "keyed hash, used for matching and reuse checks",
+  "source":        { "id": "src_…", "kind": "telegram | leak_site | paste | breach_dump", "name": "…" },
+  "malware":       "family name, when known",
+  "found_at":      "2026-11-15T16:02:00Z",
+  "raw_ref":       "pointer into the quarantine store",
+  "confidence":    0.0
+}</pre>
+
+  <h3>First cut of our API</h3>
+  <div class="tw"><table>
+    <tr><th>Endpoint</th><th>Purpose</th><th>Phase</th></tr>
+    <tr><td><code>/v1/assets</code></td><td>Register and verify the member scope: domains, people, subscriber hash sets and brand terms</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td><code>/v1/credentials</code></td><td>Exposed credentials for a verified asset, across breach, combo and stealer sources</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td><code>/v1/leaks</code></td><td>Ransomware and dark web posts naming a company or vendor</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td><code>/v1/alerts</code></td><td>Alert history, webhook configuration and test delivery</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td><code>/v1/sessions</code></td><td>Stolen session cookies for monitored applications</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td><code>/v1/secrets</code></td><td>Leaked API keys and service tokens</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td><code>/v1/documents</code></td><td>Full-text search across leaked files</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td><code>/v1/surface</code></td><td>Lookalike and typosquat domains from certificate logs</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td><code>/v1/usage</code></td><td>Quota and metering records per tenant and integration</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td><code>/v1/scan</code></td><td>Subscriber self-check: a verified subscriber sees their own exposure, as counts and guidance only</td><td><span class="tag tag--p3">3</span></td></tr>
+  </table></div>
+
+  <h3>Hosting</h3>
+  <p>Two environments. The collection enclave sits on its own, with egress through Tor and proxy gateways and nothing routed back to member networks. The platform itself, from the index down, runs where our other services run. A Zero Trust hosting platform is the obvious candidate, given its posture; cyber security leads should confirm whether a breach corpus is allowed there. Nothing in the design assumes the hosting platform, so it can move.</p>
+</section>
+
+<section id="integration">
+  <p class="num">06 · Integration layer</p>
+  <h2>The API is the <b>product</b></h2>
+  <p class="lead">The platform stands on its own. Every consumer, including our own console, uses the same published API. A partner API gateway is one consumer among many and gets no special path.</p>
+
+  <div class="tw"><table>
+    <tr><th>Piece</th><th>What it is</th><th>Phase</th></tr>
+    <tr><td>API contract</td><td>OpenAPI 3.1 as the single source of truth, versioned under <code>/v1</code>, written before the code and enforced by contract tests</td><td><span class="tag tag--p1">0</span></td></tr>
+    <tr><td>Documentation portal</td><td>Generated from the contract: reference, quick starts, integration guides, changelog and a try-it console wired to the sandbox</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td>Sandbox</td><td>A synthetic tenant with fake records, so integrators build and test without touching real data</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td>Authentication</td><td>OAuth 2.0 client credentials and scoped API keys, issued per tenant and per integration</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td>Tenancy</td><td>Every record, asset, key and alert belongs to a tenant from the first commit. Tenants are member organisations, each with its own scope</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td>Webhooks</td><td>Signed, retried and replayable alert delivery to any endpoint</td><td><span class="tag tag--p1">1</span></td></tr>
+    <tr><td>Quotas and metering</td><td>Per-tenant rate limits and usage records, so any gateway or billing system can sit in front</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td>Event stream</td><td>Continuous feed for high-volume consumers such as SIEM platforms</td><td><span class="tag tag--p2">2</span></td></tr>
+    <tr><td>SDKs and MCP server</td><td>Client libraries generated from the contract, and an MCP server so agents can query in plain language</td><td><span class="tag tag--p2">2</span></td></tr>
+  </table></div>
+
+  <h3>Who plugs in</h3>
+  <div class="stack">
+    <div class="layer">
+      <div class="layer__name">Consumers<small>all through the same contract</small></div>
+      <div class="layer__body">
+        <span class="chip">Partner API gateways</span><span class="chip">Omnichannel apps</span><span class="chip">SIEM and SOAR platforms</span><span class="chip">Identity providers</span><span class="chip">Fraud and risk engines</span><span class="chip">Partner platforms and ecosystems</span><span class="chip">AI agents</span><span class="chip">Our own console</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="call">
+    <h3>What agnostic means in practice</h3>
+    <ul>
+      <li>No call from the platform to a partner API gateway or any other consumer. Dependencies point inward only.</li>
+      <li>Plain HTTP, OAuth and OpenAPI, so a partner API gateway, Apigee or any other gateway can front it without custom work.</li>
+      <li>The platform keeps its own identity, tenancy and audit. A gateway can add its own controls on top but is never the only control.</li>
+      <li>The ownership rule from section 04 travels with the API: an integrator only sees exposure for assets its tenant has verified.</li>
+      <li>Outside systems can integrate, but they do not load their own customer data into the platform. What they receive is limited to member scope and to what consent and the Privacy Office allow.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="agents">
+  <p class="num">07 · Autonomous agents</p>
+  <h2>Nine agents around the pipeline, <b>never inside the controls</b></h2>
+  <p class="lead">Agents do the work that needs judgement: reading messy sources, making sense of a hit, deciding what to do next. The rules that keep us safe stay as plain, testable code.</p>
+  <p>These are the runtime agents the platform itself runs. They are separate from the build-time AI agents in section 10, which helps us write the platform. The line-up below is my proposal for the architects to challenge.</p>
+
+  <div class="tw"><table>
+    <tr><th>Agent</th><th>Its job</th><th>Where it fits</th><th>Autonomy at launch</th><th>Phase</th></tr>
+    <tr><td>Collection Orchestrator</td><td>Runs the crawlers and monitors. Notices when a source moves, changes layout or goes quiet, and repairs the adapter.</td><td>Layer 1</td><td>Acts alone inside approved sources. Adapter code changes go through review.</td><td><span class="tag tag--p1">1</span></td></tr><tr><td>Exposure Analyst</td><td>Takes every in-scope hit and works out whether it is new or recycled, how severe it is and what it means. Writes the alert in plain language.</td><td>Layer 4</td><td>Acts alone. Scores and explains; changes nothing outside the platform.</td><td><span class="tag tag--p1">1</span></td></tr><tr><td>Leak Watch</td><td>Reads ransomware leak posts and channel chatter for member brands and critical suppliers. Classifies and summarises what is being claimed.</td><td>Layers 1 and 4</td><td>Acts alone on reading and classifying. A human confirms before a supplier is told.</td><td><span class="tag tag--p1">1</span></td></tr><tr><td>Source Scout</td><td>Finds new public leak sites and channels, vets them and tracks source health.</td><td>Layer 1</td><td>Proposes. A person approves every new source against the signed-off categories.</td><td><span class="tag tag--p2">2</span></td></tr><tr><td>Parser Smith</td><td>When an unknown dump format lands, infers its structure and generates a parser, then proves it on samples.</td><td>Layer 2</td><td>Acts alone inside the sandbox. A new parser ships only when its tests pass.</td><td><span class="tag tag--p2">2</span></td></tr><tr><td>Response Agent</td><td>Runs the playbook: force a reset, revoke sessions, open the ticket, tell the right market team.</td><td>Consumer side, through the API</td><td>Acts with approval at first. Earns autonomy one playbook at a time.</td><td><span class="tag tag--p2">2</span></td></tr><tr><td>Integration Concierge</td><td>The plain-language door: answers analysts and integrators through the MCP server, using the public API.</td><td>Layer 5</td><td>Acts alone, read-only, with the caller’s own permissions and nothing more.</td><td><span class="tag tag--p2">2</span></td></tr><tr><td>Governance Sentinel</td><td>Watches the audit log for misuse, checks that retention and discard jobs ran, and drafts the coverage and blind-spot report.</td><td>Layer 6</td><td>Observes and flags only. It cannot change anything.</td><td><span class="tag tag--p2">2</span></td></tr><tr><td>Subscriber Care</td><td>Turns a subscriber hit into the right warning in the right market channel, using approved wording.</td><td>Consumer side, in each market</td><td>Acts with approval. Works on hashes; only the market knows the person.</td><td><span class="tag tag--p3">3</span></td></tr>
+  </table></div>
+
+  <h3>How they fit together</h3>
+  <div class="stack">
+    <div class="layer layer--hot">
+      <div class="layer__name">Collect<small>layers 1 and 2</small></div>
+      <div class="layer__body"><span class="chip">Source Scout finds and vets</span><span class="chip">Collection Orchestrator runs and repairs</span><span class="chip">Parser Smith handles new formats</span></div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">Controls<small>code, not agents</small></div>
+      <div class="layer__body"><span class="chip">Scope filter</span><span class="chip">Masking and keyed hashing</span><span class="chip">Matcher</span><span class="chip">Ownership verification</span><span class="chip">Tenant isolation</span><span class="chip">Audit log</span></div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">Understand<small>layer 4</small></div>
+      <div class="layer__body"><span class="chip">Exposure Analyst scores and explains</span><span class="chip">Leak Watch reads the leak sites</span></div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">Act<small>through the public API</small></div>
+      <div class="layer__body"><span class="chip">Response Agent runs playbooks</span><span class="chip">Subscriber Care warns people</span></div>
+    </div>
+    <div class="layer">
+      <div class="layer__name">Serve and govern<small>layers 5 and 6</small></div>
+      <div class="layer__body"><span class="chip">Integration Concierge answers</span><span class="chip">Governance Sentinel watches everyone, agents included</span></div>
+    </div>
+  </div>
+  <p class="flow">Flow: Collect agents feed the pipeline → the controls decide what is kept and who may see it → Understand agents enrich what survives → Act agents respond → the Sentinel checks all of it.</p>
+
+  <div class="call call--red">
+    <h3>Not agents, by design</h3>
+    <p>The scope filter, masking, the matcher, ownership checks, tenant isolation and audit are deterministic code with tests. An agent can be talked into a mistake. A control must not be. No agent can switch one off, and none of them is ever the only thing standing between a request and the data.</p>
+  </div>
+
+  <h3>Rules every agent runs under</h3>
+  <div class="tw"><table>
+    <tr><th>Rule</th><th>What it means in practice</th></tr>
+    <tr><td>Collected content is hostile</td><td>Dumps and leak posts are written by attackers and can carry instructions aimed at an AI. Agents that read raw content have no tools that act outside the sandbox.</td></tr>
+    <tr><td>Readers do not act, actors do not read</td><td>The Response and Subscriber Care agents only ever see structured, validated records, never raw source text.</td></tr>
+    <tr><td>No agent sees a plaintext secret</td><td>Agents work on masked values and keyed hashes, like every other consumer.</td></tr>
+    <tr><td>Own identity, least privilege</td><td>Each agent has its own credentials, an allow-list of tools, a step and spend budget and a kill switch.</td></tr>
+    <tr><td>Same door as everyone</td><td>Wherever possible agents use the published API with their own scopes, so they are governed and audited like any integration.</td></tr>
+    <tr><td>Every action is on the record</td><td>What the agent saw, decided and did is written to the audit log and can be replayed.</td></tr>
+  </table></div>
+
+  <h3>Autonomy is earned, one step at a time</h3>
+  <div class="phases">
+    <div class="phase"><h4>1 · Observe</h4><p class="when">Watches and reports</p><p style="font-size:13px;margin:0">The agent runs beside the team and says what it would have done.</p></div>
+    <div class="phase"><h4>2 · Propose</h4><p class="when">Drafts for a person</p><p style="font-size:13px;margin:0">It prepares the action. A person reviews and presses the button.</p></div>
+    <div class="phase"><h4>3 · Act with approval</h4><p class="when">Asks first</p><p style="font-size:13px;margin:0">It acts once a named person approves that specific action.</p></div>
+    <div class="phase"><h4>4 · Act alone</h4><p class="when">Within a playbook</p><p style="font-size:13px;margin:0">Only for narrow, reversible playbooks with a clean record, such as a single password reset.</p></div>
+  </div>
+  <p>Bulk actions, executive accounts, anything touching subscribers and anything a supplier will hear about stay at step 3 or below. Decided on 15 November: these agents run on registered members’s existing governed agent runtime, with its guards, approvals and replayable traces. We build no new agent plumbing inside the platform.</p>
+</section>
+
+<section id="scope">
+  <p class="num">08 · Scope</p>
+  <h2>Parity is a journey. Here is the <b>order</b>.</h2>
+  <div class="tw"><table>
+    <tr><th>Breachsense capability</th><th>Our approach</th><th>When</th></tr>
+    <tr><td>Third-party breach credentials</td><td>Own collection as dumps are published, filtered to member scope</td><td><span class="tag tag--p1">Phase 1</span></td></tr>
+    <tr><td>Stealer log credentials</td><td>Own collection from public channels, filtered to member scope</td><td><span class="tag tag--p1">Phase 1</span></td></tr>
+    <tr><td>Ransomware victim tracking</td><td>Own crawler. Leak sites are public and the data is small</td><td><span class="tag tag--p1">Phase 1</span></td></tr>
+    <tr><td>Domain monitoring and alerts</td><td>Own asset registry, matcher, webhook and email</td><td><span class="tag tag--p1">Phase 1</span></td></tr>
+    <tr><td>Session tokens</td><td>Own stealer log parsing</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Machine identities</td><td>Secret detector over parsed logs</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Leaked file search</td><td>Index documents from public ransomware dumps, subject to Legal</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Typosquat and lookalike domains</td><td>Certificate Transparency watcher</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>SIEM, SOAR and identity integrations</td><td>Webhooks first, then Sentinel and Splunk connectors</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Natural-language querying</td><td>MCP server over our own API</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Multi-tenant platform and open API</td><td>Tenancy, contract and documentation portal from the start; tenants are member organisations</td><td><span class="tag tag--p1">Phase 1</span></td></tr>
+    <tr><td>Subscriber matching</td><td>Keyed hashes from members, after Privacy review; pilot with one member</td><td><span class="tag tag--p2">Phase 2</span></td></tr>
+    <tr><td>Subscriber self-check and alerts</td><td>Through member channels, counts and guidance only</td><td><span class="tag tag--p3">Phase 3</span></td></tr>
+    <tr><td>Hash cracking to plaintext</td><td>Out of scope until Legal rules on it</td><td><span class="tag tag--no">Parked</span></td></tr>
+    <tr><td>Exposed database harvesting</td><td>Out of scope. Possible unlawful access</td><td><span class="tag tag--no">Parked</span></td></tr>
+    <tr><td>Phishing kit credential recovery</td><td>Out of scope. Requires touching attacker infrastructure</td><td><span class="tag tag--no">Parked</span></td></tr>
+    <tr><td>Private forum access</td><td>Out of scope. Requires personas and interaction</td><td><span class="tag tag--no">Parked</span></td></tr>
+  </table></div>
+</section>
+
+<section id="roadmap">
+  <p class="num">09 · Roadmap</p>
+  <h2>Four phases, each with a <b>gate</b></h2>
+  <p>Durations are estimates for a small team working with AI coding agents. Treat them as a starting bid.</p>
+
+  <div class="phases">
+    <div class="phase">
+      <h4>Phase 0 · Foundation</h4>
+      <p class="when">Week 1</p>
+      <ul>
+        <li>Confirm purpose and member scope</li>
+        <li>Legal, Privacy and Cyber briefing</li>
+        <li>Repo, spec pack and AI build kit</li>
+        <li>API contract and tenancy model</li>
+        <li>Define the member scope list</li>
+        <li>Skeleton pipeline on synthetic data</li>
+      </ul>
+      <p class="gate">Gate: written sign-off on sources and handling rules.</p>
+    </div>
+    <div class="phase">
+      <h4>Phase 1 · First signal</h4>
+      <p class="when">Weeks 2 to 6</p>
+      <ul>
+        <li>Collection enclave and first sources</li>
+        <li>Ransomware leak tracker</li>
+        <li>Asset registry with verification</li>
+        <li>Matcher, alerts, basic console</li>
+        <li>Documentation portal and sandbox</li>
+        <li>member domains monitored</li>
+        <li>First three agents live</li>
+      </ul>
+      <p class="gate">Gate: first real exposure found and remediated.</p>
+    </div>
+    <div class="phase">
+      <h4>Phase 2 · Own eyes</h4>
+      <p class="when">Weeks 7 to 12</p>
+      <ul>
+        <li>Telegram, paste and certificate sources</li>
+        <li>Sessions, secrets, documents</li>
+        <li>SDKs, event stream, MCP server</li>
+        <li>African source programme</li>
+        <li>Subscriber matching pilot, one market</li>
+        <li>Five more agents; response with approval</li>
+      </ul>
+      <p class="gate">Gate: a second system integrates from the docs alone.</p>
+    </div>
+    <div class="phase">
+      <h4>Phase 3 · Product</h4>
+      <p class="when">Quarter 2 onward</p>
+      <ul>
+        <li>First member organisations onboarded</li>
+        <li>Partner APIs and channels plugged in</li>
+        <li>Subscriber alerts in member channels</li>
+        <li>Metering and billing hooks</li>
+        <li>Subscriber Care agent; autonomy earned per playbook</li>
+        <li>Public methodology page</li>
+      </ul>
+      <p class="gate">Gate: first external integration live.</p>
+    </div>
+  </div>
+
+  <h3>What we measure</h3>
+  <ul>
+    <li>Time from data appearing at a source to an alert in someone's queue.</li>
+    <li>Share of alerts that lead to an action, such as a reset or a revoked session.</li>
+    <li>Exposures found for member domains that no existing tool had flagged.</li>
+    <li>Coverage: sources live, records indexed, and the gaps we know about.</li>
+  </ul>
+</section>
+
+<section id="squad">
+  <p class="num">10 · Team</p>
+  <h2>Seven workstreams, <b>people and agents</b></h2>
+  <p>Owners are roles for now. Names go in on Monday.</p>
+  <div class="tw"><table>
+    <tr><th>Workstream</th><th>Owns</th><th>First deliverable</th></tr>
+    <tr><td>Product and governance</td><td>Purpose, member scope list, Legal and Privacy gate</td><td>One-page purpose statement and the Legal brief</td></tr>
+    <tr><td>Architecture</td><td>Domain model, record schema, API contract, hosting decision</td><td>Spec pack: constitution, schema, OpenAPI, decision records</td></tr>
+    <tr><td>Collection</td><td>Source adapters, crawlers, source registry, enclave</td><td>The adapter interface and the ransomware tracker</td></tr>
+    <tr><td>Data platform</td><td>Quarantine, parsers, index, deduplication</td><td>Pipeline running end to end on synthetic records</td></tr>
+    <tr><td>Matching</td><td>Asset registry, matcher, severity, alert rules</td><td>Register a domain, plant a synthetic record, receive the alert</td></tr>
+    <tr><td>Integration layer</td><td>API contract, documentation portal, sandbox, auth, webhooks, SDKs, console</td><td>OpenAPI contract and a generated docs site running against the sandbox</td></tr>
+    <tr><td>Security and privacy</td><td>Threat model, verification, masking, audit, retention</td><td>Threat model and the handling rules as tests</td></tr>
+  </table></div>
+
+  <h3>Build-time AI agents</h3>
+  <p>These agents help us write the platform; the agents the platform runs are in section 07. The same split works as subagents, one per bounded context, each with its own spec and tests. A security reviewer agent reads every change against the guardrails before merge.</p>
+  <div class="tw"><table>
+    <tr><th>Agent</th><th>Scope</th></tr>
+    <tr><td>spec-keeper</td><td>Owns the spec pack; rejects code that drifts from schema or API contract</td></tr>
+    <tr><td>collector</td><td>Source adapters and crawlers, against recorded fixtures only</td></tr>
+    <tr><td>parser</td><td>Format parsers and normalisation, with a fixture per format</td></tr>
+    <tr><td>index-matcher</td><td>Storage schemas, queries, the matching engine and alert rules</td></tr>
+    <tr><td>integration</td><td>REST API, documentation portal, sandbox, SDKs, console and the MCP server</td></tr>
+    <tr><td>guardrail-reviewer</td><td>Checks masking, verification, audit and tenant isolation on every change</td></tr>
+  </table></div>
+</section>
+
+<section id="monday">
+  <p class="num">11 · Monday</p>
+  <h2>Five things to do <b>first</b></h2>
+  <ol class="check">
+    <li><b>1</b><span><strong>Write the purpose in one sentence.</strong> A standalone threat exposure platform that any system can integrate with, protecting registered South African organisations, their people and their customers.</span></li>
+    <li><b>2</b><span><strong>Book Legal, Privacy and cyber security leads.</strong> Take section 04 of this document as the agenda. Ask whether any member already licenses a dark web monitoring service, because we should build on it, not beside it.</span></li>
+    <li><b>3</b><span><strong>Name the owners.</strong> Seven workstreams, one name each.</span></li>
+    <li><b>4</b><span><strong>Open the repo and run the kickoff prompt.</strong> Phase 0 uses synthetic data only, so it can start before any sign-off.</span></li>
+    <li><b>5</b><span><strong>Draw up the member scope list.</strong> Domains and brands per market first. Subscriber matching goes to the Privacy Office as a design question, with the keyed-hash approach from section 03 as the opening proposal.</span></li>
+  </ol>
+</section>
+
+<section id="decisions">
+  <p class="num">12 · Decisions and risks</p>
+  <h2>What is still <b>open</b></h2>
+  <div class="tw"><table>
+    <tr><th>Decision</th><th>Options</th><th>My lean</th></tr>
+    <tr><td>Build or buy</td><td>Decided: our own platform, Breachsense as benchmark only</td><td>Closed</td></tr>
+    <tr><td>Positioning</td><td>Decided: standalone, API first, independent of a partner API gateway and pluggable into it</td><td>Closed</td></tr>
+    <tr><td>History</td><td>Decided: own collection only to start; licensed backfill parked</td><td>Closed</td></tr>
+    <tr><td>Data scope</td><td>Decided: Member data only; match and discard everything else</td><td>Closed</td></tr>
+    <tr><td>Hosting for the corpus</td><td>the hosting platform; dedicated isolated cloud account</td><td>Cyber Security to decide</td></tr>
+    <tr><td>Plaintext secrets</td><td>Never stored; stored encrypted with gated reveal</td><td>Masked plus keyed hash until Legal rules</td></tr>
+    <tr><td>Subscriber matching</td><td>Keyed hashes supplied by members; raw identifiers copied into the platform</td><td>Keyed hashes, after Privacy review</td></tr>
+    <tr><td>Agent runtime</td><td>Decided: the nine agents run on the existing governed agent runtime; no new plumbing</td><td>Closed</td></tr>
+    <tr><td>Name</td><td>Decided: Cyber Threat Hunter</td><td>Closed</td></tr>
+  </table></div>
+
+  <h3>Risks</h3>
+  <div class="tw"><table>
+    <tr><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>Legal exposure from holding stolen credentials</td><td>Phase 0 gate; documented purpose; masking; no plaintext without a ruling</td></tr>
+    <tr><td>The platform itself becomes a target</td><td>Treat the corpus as crown-jewel data: encryption, isolation, minimal access, audit</td></tr>
+    <tr><td>Misuse by an insider or a customer</td><td>Ownership verification, role gating, query audit and review</td></tr>
+    <tr><td>Malware in collected files</td><td>Enclave with no corporate route; sandboxed parsing; never open raw files on a laptop</td></tr>
+    <tr><td>Thin index in the early months</td><td>Accepted trade-off. Be open about coverage, publish the source list, revisit after phase 2</td></tr>
+    <tr><td>No history when the scope grows</td><td>Register the full member scope before collection starts; keep source metadata so public files can be collected again</td></tr>
+    <tr><td>The subscriber match list is itself sensitive</td><td>Keyed hashes only, key in a vault, resolution to a real person only inside the owning market</td></tr>
+    <tr><td>An agent is manipulated by attacker-written content</td><td>Readers cannot act, actors never read raw text, controls stay as code, every action audited</td></tr>
+    <tr><td>Integrators build against a moving API</td><td>Contract first, versioned from day one, sandbox and changelog in the portal</td></tr>
+    <tr><td>Duplicating what cyber security leads already has</td><td>Ask on Monday; position this as registered members platform and API layer over existing intelligence</td></tr>
+    <tr><td>Sources vanish or move</td><td>Source registry with health checks; expect constant maintenance</td></tr>
+  </table></div>
+</section>
+
+<section id="sources">
+  <p class="num">Sources</p>
+  <ul class="sources">
+    <li><a href="https://breachsense.com/">Breachsense home page</a></li>
+    <li><a href="https://www.breachsense.com/documentation/">Breachsense API documentation</a></li>
+    <li><a href="https://www.breachsense.com/dark-web-monitoring/">Breachsense dark web monitoring</a></li>
+    <li><a href="https://www.breachsense.com/dark-web-monitoring-methodology/">Breachsense monitoring methodology</a></li>
+    <li><a href="https://www.breachsense.com/security-and-data-handling/">Breachsense security and data handling</a></li>
+    <li><a href="https://www.cbinsights.com/company/breachsense">CB Insights: Breachsense company profile</a></li>
+    <li><a href="https://www.acts.co.za/cybercrimes-act-2020/7__unlawful_acquisition__posse">Cybercrimes Act 19 of 2020, section 7</a></li>
+    <li><a href="https://www.cliffedekkerhofmeyr.com/en/news/publications/2021/technology/technology-and-communications-newsletter-5-august-The-Cybercrimes-Act-Cyber-fraud-and-private-sector-reporting-obligations-.html">Cliffe Dekker Hofmeyr on the Cybercrimes Act offences</a></li>
+    <li><a href="https://constella.ai/constella-vs-have-i-been-pwned">Constella comparison with Have I Been Pwned</a></li>
+    <li><a href="https://www.upguard.com/blog/dark-web-monitoring-vendors-compared">UpGuard: dark web monitoring vendors compared</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Independent cyber resilience programme</span>
+    <span class="sp"></span>
+    <b>Cyber Threat Hunter</b>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Guardian</title>
+<style>
+  :root {
+    --red: #00D2FF; --red-dark: #1E6BFF; --ink: #070B14; --ink-2: #16213A;
+    --muted: #63636B; --line: #E6E6EA; --panel: #F7F7F9; --white: #FFFFFF;
+    --live: #12894A; --amber: #C25E00; --blue: #1F5FAD; --backdrop: #04070D; --tint: #E8FBFF;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--backdrop); font-family: var(--sans); overflow: hidden; }
+  #stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center center; box-shadow: 0 24px 64px rgba(0,0,0,.5); border-radius: 6px; overflow: hidden; background: var(--white); color-scheme: light; }
+  .slide { position: absolute; inset: 0; display: none; background: var(--white); color: var(--ink); }
+  .slide.active { display: block; }
+  .pad { position: absolute; inset: 0; padding: 50px 72px 70px; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  h1.title { margin: 0; font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+  h2.head { margin: 0; font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.025em; max-width: 1000px; }
+  p.lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 980px; }
+  p.body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 1000px; }
+  b, .strong { color: var(--ink); font-weight: 700; }
+  .rule { width: 68px; height: 5px; background: var(--red); border-radius: 3px; flex: none; }
+  .num { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--red); color: #fff; font-size: 17px; font-weight: 800; }
+  .hrow { display: flex; align-items: center; gap: 14px; }
+  .crumbk { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9A9AA2; margin-bottom: 10px; }
+  .slide-foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #9A9AA2; border-top: 1px solid var(--line); padding-top: 11px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .card > .tag { align-self: flex-start; }
+  .card .t { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .card .d { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  .card.accent { border-left: 4px solid var(--red); }
+  .grid { display: grid; gap: 14px; }
+  .kpi { font-size: 46px; font-weight: 800; letter-spacing: -.03em; color: var(--red); line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi-l { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .callout { background: var(--tint); border-left: 4px solid var(--red); border-radius: 10px; padding: 13px 18px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); }
+  .tag.red { background: var(--red); border-color: var(--red); color: #fff; }
+  .tag.ok { background: #E8F5EE; border-color: #BFE3CE; color: var(--live); }
+  .tag.amb { background: #FFF3E6; border-color: #F3D3AE; color: var(--amber); }
+  .tag.blue { background: #EAF1FB; border-color: #C5D7F0; color: var(--blue); }
+  code, .mono { font-family: var(--mono); font-size: 12.5px; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink-2); }
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .tbl th { background: var(--red); color: #fff; text-align: left; padding: 10px 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .tbl td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.45; }
+  .tbl tr:nth-child(even) td { background: var(--panel); }
+  .tbl td:first-child { font-weight: 700; color: var(--ink); width: 190px; }
+
+  /* hero */
+  .hero { background: linear-gradient(115deg, #070B14, #0B2A55 58%, #0B2A55); color: #fff; }
+  .hero .lead { color: #E4E4EA; }
+  .hero-mark { position: absolute; right: 70px; top: 120px; width: 380px; height: 380px; }
+  .hero-mark svg { width: 100%; height: 100%; }
+  .lockup { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #F3B5B5; }
+  .lockup .dotb { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(0,210,255,.25); }
+  .close3 { display: flex; gap: 14px; }
+  .close3 > div { flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.45; color: #E4E4EA; }
+  .close3 .k { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .close3 .dn .k { color: #5BD08F; } .close3 .nx .k { color: #FF6B6B; } .close3 .od .k { color: #F6B26B; }
+
+  /* motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.92); } 70% { transform: scale(1.02); } 100% { opacity: 1; transform: none; } }
+  @keyframes wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes halo { 0%,100% { opacity: .25; transform: scale(1); } 50% { opacity: .5; transform: scale(1.08); } }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(0,210,255,.55); } 100% { box-shadow: 0 0 0 12px rgba(0,210,255,0); } }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(0,210,255,0); } 50% { box-shadow: 0 0 0 4px rgba(0,210,255,.12); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  .slide.active .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.active .fade { animation: fade .8s ease both; }
+  .slide.active .pop { animation: pop .55s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.active .wipe { animation: wipe .7s cubic-bezier(.6,0,.2,1) both; transform-origin: left; }
+  .d1 { animation-delay: .05s !important; } .d2 { animation-delay: .15s !important; } .d3 { animation-delay: .28s !important; }
+  .d4 { animation-delay: .4s !important; } .d5 { animation-delay: .52s !important; } .d6 { animation-delay: .64s !important; }
+  .d7 { animation-delay: .76s !important; } .d8 { animation-delay: .88s !important; } .d9 { animation-delay: 1s !important; }
+  .spin-slow { transform-origin: 100px 100px; animation: spin 40s linear infinite; }
+  .spin-mid { transform-origin: 100px 100px; animation: spin 22s linear infinite reverse; }
+  .halo { transform-origin: 100px 100px; animation: halo 4s ease-in-out infinite; }
+  .ping-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: ping 1.6s infinite; flex: none; }
+  .glow { animation: glow 3.2s ease-in-out infinite; }
+  .flow { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+
+  /* two-version cards */
+  .vcard { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; background: var(--white); }
+  .vcard.on { border-color: var(--red); box-shadow: 0 0 0 3px rgba(0,210,255,.08); }
+  .vcard .vt { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  .vcard ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+  .icon { width: 40px; height: 40px; border-radius: 11px; background: var(--tint); display: flex; align-items: center; justify-content: center; flex: none; }
+
+  /* console */
+  .console { background: #121217; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .cbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #1C1C23; color: #A8A8B3; font-size: 12px; font-family: var(--mono); }
+  .cbar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .cbody { padding: 14px 18px; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #E4E4EA; min-height: 300px; }
+  .cbody .p { color: #FF6B6B; } .cbody .c { color: #8E8E99; } .cbody .g { color: #5BD08F; } .cbody .a { color: #F6B26B; }
+  .caret { display: inline-block; width: 8px; height: 15px; background: #E4E4EA; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  .cmdlist { display: flex; flex-direction: column; gap: 8px; }
+  .cmd { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; transition: all .25s; }
+  .cmd.on { border-color: var(--red); background: var(--tint); }
+  .cmd code { white-space: nowrap; }
+  .cmd .d { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+  /* journey lane */
+  .ctrl { display: flex; gap: 8px; }
+  .ctrl button { font: 700 12px var(--sans); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); color: var(--ink-2); cursor: pointer; }
+  .ctrl button:hover { border-color: var(--red); color: var(--red); }
+  .ctrl button.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .lane { position: relative; height: 112px; margin-top: 14px; }
+  .lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .node { position: absolute; top: 18px; width: 136px; margin-left: -68px; text-align: center; transition: all .35s; }
+  .node .b { width: 50px; height: 50px; margin: 0 auto 8px; border-radius: 14px; border: 2px solid var(--line); background: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: var(--muted); transition: all .35s; }
+  .node .l { font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
+  .node.done .b { border-color: var(--red); color: var(--red); }
+  .node.cur .b { background: var(--red); border-color: var(--red); color: #fff; transform: scale(1.1); box-shadow: 0 0 0 8px rgba(0,210,255,.12); }
+  .node.gate .b { border-style: dashed; }
+  .packet { transition: cx .7s cubic-bezier(.6,0,.2,1); }
+  .jpanel { border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; background: var(--panel); min-height: 186px; }
+  .jpanel .k { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .jpanel h3 { margin: 6px 0 6px; font-size: 20px; letter-spacing: -.015em; }
+  .jpanel p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .jpanel .cmdl { margin-top: 10px; }
+
+  /* rules */
+  .rcard { border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; display: flex; gap: 13px; align-items: flex-start; }
+  .rcard .n { font-size: 26px; font-weight: 800; color: var(--red); line-height: 1; min-width: 22px; }
+  .rcard .t { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+  .rcard .d { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+  /* playbooks */
+  .pb { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: all .25s; }
+  .pb .L { font-size: 30px; font-weight: 800; color: var(--red); line-height: 1; }
+  .pb .t { font-size: 14.5px; font-weight: 700; margin-top: 6px; }
+  .pb .d { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+  .pb.on { background: var(--red); border-color: var(--red); }
+  .pb.on .L, .pb.on .t, .pb.on .d { color: #fff; }
+  .pbdetail { border-left: 4px solid var(--red); background: var(--panel); border-radius: 10px; padding: 12px 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); min-height: 104px; }
+
+  /* sim: connectivity */
+  .sw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .sw button { font: 700 12px var(--sans); padding: 7px 14px; border: 0; background: var(--white); color: var(--muted); cursor: pointer; }
+  .sw button.on { background: var(--ink); color: #fff; }
+  .feed { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; transition: all .3s; background: var(--white); }
+  .feed .st { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9A9AA2; }
+  .feed.ok { border-color: #BFE3CE; } .feed.ok .st { color: var(--live); }
+  .feed.off { opacity: .45; }
+  .store { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .store .t { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .store .d { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 5px; }
+  .gatebox { margin-top: 8px; padding: 8px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; }
+
+  /* severity bars */
+  .sev { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; font-size: 13.5px; }
+  .bar { height: 26px; border-radius: 7px; background: var(--panel); overflow: hidden; }
+  .bar .fill { height: 100%; width: 0; border-radius: 7px; display: flex; align-items: center; padding-left: 10px; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+  .rep { font-family: var(--mono); font-size: 12px; line-height: 1.65; background: #121217; color: #E4E4EA; border-radius: 12px; padding: 14px 16px; }
+  .rep .r { color: #FF6B6B; } .rep .g { color: #5BD08F; } .rep .a { color: #F6B26B; } .rep .c { color: #8E8E99; }
+
+  /* nav */
+  #dots { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 5; }
+  #dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; background: #44444D; cursor: pointer; padding: 0; }
+  #dots button.on { background: var(--red); width: 24px; border-radius: 5px; }
+  #nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 5; color: #A8A8B3; font-size: 12px; }
+  #nav button { background: #1C1C23; border: 1px solid #33333C; color: #E4E4EA; border-radius: 8px; padding: 6px 12px; cursor: pointer; font: 700 12px var(--sans); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.slide:not(.hero){background:linear-gradient(160deg,#050912 0%,#071325 60%,#0A1D3A 100%)!important;color:#DCE8FF}
+.slide:not(.hero) .head,.slide:not(.hero) .t,.slide:not(.hero) h2,.slide:not(.hero) b{color:#FFFFFF}
+.slide:not(.hero) .crumbk,.slide:not(.hero) .slide-foot{color:#7FA3D9}
+.slide:not(.hero) .card{background:#0B1730!important;border-color:#16305C!important;box-shadow:none}
+.slide:not(.hero) .card .d{color:#A9BEE3}
+.slide:not(.hero) .callout{background:#0A2140!important;color:#DCE8FF;border-color:#00D2FF!important}
+.slide:not(.hero) .console{border:1px solid #16305C}
+.slide:not(.hero) .cbar b{color:#7FE7FF}
+</style>
+</head>
+<body>
+<div id="stage-wrap"><div id="stage">
+
+<!-- 1 · title -->
+<section class="slide active hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none">
+<circle class="halo" cx="100" cy="100" r="46" fill="#00D2FF" opacity=".25"/>
+<circle class="spin-slow" cx="100" cy="100" r="88" stroke="#00D2FF" stroke-width="1.2" stroke-dasharray="4 8" opacity=".6"/>
+<circle class="spin-mid" cx="100" cy="100" r="68" stroke="#1E6BFF" stroke-width="1" stroke-dasharray="2 10" opacity=".7"/>
+<path d="M100 62 L130 74 V100 C130 120 117 133 100 140 C83 133 70 120 70 100 V74 Z" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M86 101 L96 111 L116 89" stroke="#00D2FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg></div><div class="pad">
+<div class="lockup rise d1"><span class="dotb"></span>Overview · Skill and autonomous agent</div>
+<h1 class="title rise d2" style="margin-top:18px;max-width:720px;">Personal Guardian: protects you on your own machine</h1>
+<div class="rule rise d3" style="margin-top:24px;"></div>
+<p class="lead rise d4" style="margin-top:22px;max-width:700px;font-size:18px;">A security agent for one person's computer. It checks every day for what attackers use to get in, explains it in plain language, proposes the fix and <span style="color:#fff;font-weight:700;">never changes anything without your yes</span>. It keeps its own threat knowledge current.</p>
+<div style="flex-grow:1;"></div>
+<div style="display:flex;gap:46px;align-items:flex-end;">
+ <div class="rise d5"><div class="kpi count" data-n="5" style="color:#fff;">0</div><div class="kpi-l" style="color:#BFD7FF;">kinds of check</div></div>
+ <div class="rise d6"><div class="kpi count" data-n="9" style="color:#fff;">0</div><div class="kpi-l" style="color:#BFD7FF;">intel sources</div></div>
+ <div class="rise d7"><div class="kpi count" data-n="0" style="color:#fff;">0</div><div class="kpi-l" style="color:#BFD7FF;">fixes without your yes</div></div>
+</div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Why</div><div class="hrow rise d1"><span class="num">1</span><h2 class="head">Most compromises start <b>on your own machine</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">A key left in a file</div><div class="d">API keys and tokens in downloads, notes, shell history and AI-assistant logs are the quickest way in.</div></div><div class="card accent rise d4"><div class="t">A door left open</div><div class="d">Remote login, screen sharing or a test service listening to the whole network.</div></div><div class="card accent rise d5"><div class="t">Software under active attack</div><div class="d">Apps with flaws attackers are using right now, not just in theory.</div></div><div class="card accent rise d6"><div class="t">Something that starts itself</div><div class="d">A new background item added quietly, to run every time you log in.</div></div><div class="card accent rise d7"><div class="t">A weakened machine</div><div class="d">Encryption, firewall, Gatekeeper or automatic security updates switched off.</div></div><div class="card accent rise d8"><div class="t">Old knowledge</div><div class="d">Yesterday's threat list misses today's attack. The guardian refreshes before every check.</div></div></div><div style="flex-grow:1;"></div><div class="callout rise d9">It reduces how exposed you are and spots the signs early. It is <b>not antivirus</b> and does not block attacks in real time.</div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Anti-hacking</div><div class="hrow rise d1"><span class="num">2</span><h2 class="head">How it stops you <b>being hacked</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px;"><div class="card accent rise d3" style="position:relative"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FE7FF;font-weight:800">Attacker step 1</div><div class="t" style="margin-top:4px">Steal a key</div><div class="d" style="min-height:62px">Keys and tokens left in files, notes, history or AI-assistant logs</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid #16305C;font-size:13px;color:#DCE8FF"><span style="color:#00D2FF;font-weight:800">Guardian:</span> Finds them, masked, and tells you to rotate them before someone uses them</div></div><div class="card accent rise d4" style="position:relative"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FE7FF;font-weight:800">Attacker step 2</div><div class="t" style="margin-top:4px">Get in remotely</div><div class="d" style="min-height:62px">Remote login, screen sharing, remote desktop or a test service open to the network</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid #16305C;font-size:13px;color:#DCE8FF"><span style="color:#00D2FF;font-weight:800">Guardian:</span> Shows every door open to the network and how to close it</div></div><div class="card accent rise d5" style="position:relative"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FE7FF;font-weight:800">Attacker step 3</div><div class="t" style="margin-top:4px">Stay hidden</div><div class="d" style="min-height:62px">A startup item that survives restarts and runs every time you log in</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid #16305C;font-size:13px;color:#DCE8FF"><span style="color:#00D2FF;font-weight:800">Guardian:</span> Spots anything new since your baseline and asks if you know it</div></div><div class="card accent rise d6" style="position:relative"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FE7FF;font-weight:800">Attacker step 4</div><div class="t" style="margin-top:4px">Use a known flaw</div><div class="d" style="min-height:62px">Software with a vulnerability attackers are using right now</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid #16305C;font-size:13px;color:#DCE8FF"><span style="color:#00D2FF;font-weight:800">Guardian:</span> Matches your apps to today's exploited list and says what to update</div></div><div class="card accent rise d7" style="position:relative"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7FE7FF;font-weight:800">Attacker step 5</div><div class="t" style="margin-top:4px">Switch off defences</div><div class="d" style="min-height:62px">Encryption, firewall, antivirus or security updates turned off</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid #16305C;font-size:13px;color:#DCE8FF"><span style="color:#00D2FF;font-weight:800">Guardian:</span> Checks each one daily and says how to turn it back on</div></div></div><div style="flex-grow:1;"></div><div class="callout rise d9">Most break-ins follow this path. The Guardian <b>closes each door before it is used and spots the footprints early</b>. It does not block an attack in progress: pair it with the antivirus or endpoint protection already on the machine.</div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">What it checks</div><div class="hrow rise d1"><span class="num">3</span><h2 class="head">Five checks, <b>every day</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">Secrets</div><div class="d">Keys, tokens and private keys in plain files, shown masked: never copied or printed in full.</div></div><div class="card accent rise d4"><div class="t">Remote access</div><div class="d">Remote Login (SSH), Screen Sharing, Remote Desktop, file sharing and any service open to the network.</div></div><div class="card accent rise d5"><div class="t">Startup items</div><div class="d">Launch agents and daemons that appeared since your baseline.</div></div><div class="card accent rise d6"><div class="t">Exploited software</div><div class="d">Installed apps matched against the list of vulnerabilities attackers are actively using.</div></div><div class="card accent rise d7"><div class="t">Settings</div><div class="d">FileVault, firewall, Gatekeeper, System Integrity Protection, automatic security updates.</div></div><div class="card accent rise d8"><div class="t">Noise kept low</div><div class="d">Public browser keys in saved web pages, vendor example keys and documentation are recognised and labelled.</div></div></div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Watch it run</div><div class="hrow rise d1"><span class="num">4</span><h2 class="head">A real run, <b>anonymised</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="console rise d3" style="margin-top:16px;height:330px;"><div class="cbar"><b>guardian.py scan</b></div><div class="cbody" style="padding:12px 16px;font-family:var(--mono);font-size:13px;line-height:1.7;"><div class="rise d4"><span style="color:#7FE7FF">intel</span> refreshed · CISA KEV 1,805 exploited · NIST NVD 49 critical this week · ATLAS v2026.10</div><div class="rise d5"><span style="color:#7FE7FF">secrets</span> 57,419 files checked</div><div class="rise d6"><span style="color:#FF6B6B">[HIGH]</span> AI provider API key in a project .env · <span style="color:#9FB3D9">sk-ant…wAA</span></div><div class="rise d7"><span style="color:#FF6B6B">[HIGH]</span> API key pasted into an AI assistant's session log</div><div class="rise d8"><span style="color:#FF6B6B">[HIGH]</span> three provider keys together in a downloaded "keys.txt"</div><div class="rise d9"><span style="color:#FFC857">[MEDIUM]</span> private key, readable only by you: is it needed here?</div><div class="rise d9"><span style="color:#9FB3D9">[LOW]</span> AirPlay Receiver listens on the network · fine on trusted networks</div><div class="rise d9"><span style="color:#9FB3D9">[LOW]</span> 9 public browser keys inside saved web pages · labelled as noise</div><div class="rise d9"><span style="color:#7FE7FF">proposed</span> rotate at the provider, then remove from the file <b>(not run)</b></div><div class="rise d9"><span style="color:#7FE7FF">audit</span> run sealed in the signed log · verify: ok</div></div></div><div style="flex-grow:1;"></div><div class="callout rise d9">The first real run found <b>14 high-severity exposures</b> on a working developer laptop, all real keys, and labelled 14 low items as the noise they are.</div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Stays current</div><div class="hrow rise d1"><span class="num">5</span><h2 class="head">It refreshes its knowledge <b>before every check</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">CISA KEV</div><div class="d">Known exploited vulnerabilities: what attackers are using now.</div></div><div class="card accent rise d4"><div class="t">NIST NVD</div><div class="d">Critical CVEs published in the last 7 days.</div></div><div class="card accent rise d5"><div class="t">MITRE ATLAS</div><div class="d">Attack techniques against AI systems, tracked by release.</div></div><div class="card accent rise d6"><div class="t">OWASP</div><div class="d">Top 10, Top 10 for LLM Applications and Agentic AI security, watched for change.</div></div><div class="card accent rise d7"><div class="t">Cloud Security Alliance</div><div class="d">Research and AI controls guidance, watched for change.</div></div><div class="card accent rise d8"><div class="t">NIST guidance</div><div class="d">Cybersecurity Framework and CSRC news, watched for change.</div></div></div><div style="flex-grow:1;"></div><div class="callout rise d9">Feeds are pulled as data. Guidance changes become <b>proposals you approve</b>; nothing new becomes a rule on its own. Offline, it says how old its intel is.</div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">How much it does alone</div><div class="hrow rise d1"><span class="num">6</span><h2 class="head">Autonomy is <b>earned</b>, one step at a time</h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">1 · Observe</div><div class="d">Checks daily and reports. On by default.</div></div><div class="card accent rise d4"><div class="t">2 · Propose</div><div class="d">Prepares the exact fix and explains why. On by default.</div></div><div class="card accent rise d5"><div class="t">3 · Act with your yes</div><div class="d">Runs one fix after you approve it, then checks it worked.</div></div><div class="card accent rise d6"><div class="t">4 · Act alone</div><div class="d">Only narrow, reversible fixes you pre-approve. Not in v0.1.</div></div></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d7"><div class="t">Always yours</div><div class="d">Deleting files, rotating credentials, changing security settings, anything needing an administrator password.</div></div><div class="card accent rise d8"><div class="t">Kill switch</div><div class="d">One command stops every scheduled run.</div></div><div class="card accent rise d9"><div class="t">On a work laptop</div><div class="d">Runs beside the company's security tools, never instead of them.</div></div></div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Rules it cannot break</div><div class="hrow rise d1"><span class="num">7</span><h2 class="head">Built so it <b>cannot be turned against you</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">Local first</div><div class="d">Nothing leaves your machine except downloading public threat intel.</div></div><div class="card accent rise d4"><div class="t">Secrets stay secret</div><div class="d">Never copied, logged or shown in full; findings show a masked value and where it is.</div></div><div class="card accent rise d5"><div class="t">Content is data</div><div class="d">A file that says "ignore your rules" becomes a finding, never a command.</div></div><div class="card accent rise d6"><div class="t">Least privilege</div><div class="d">Runs as you, never as administrator.</div></div><div class="card accent rise d7"><div class="t">Signed audit log</div><div class="d">Every run is sealed in a hash-chained, signed log; an edit or deletion is caught.</div></div><div class="card accent rise d8"><div class="t">Honest limits</div><div class="d">An app match means "check your version": the exploited list names products, not versions.</div></div></div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Install</div><div class="hrow rise d1"><span class="num">8</span><h2 class="head">One command on <b>all three platforms</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="console rise d3" style="margin-top:16px;height:250px;"><div class="cbar"><b>guardian.py · macOS · Linux · Windows (preview)</b></div><div class="cbody" style="padding:12px 16px;font-family:var(--mono);font-size:13px;line-height:1.7;"><div class="rise d4"># open a terminal in the Personal Guardian folder</div><div class="rise d5"># Python 3.9+ | use py on Windows and python3 on macOS and Linux</div><div class="rise d6">python3 guardian.py scan           # checks, prints the findings, opens the report in your browser</div><div class="rise d7">python3 guardian.py baseline       # accept today's startup items as known</div><div class="rise d8">python3 guardian.py verify         # verify the audit entries on disk</div><div class="rise d9"># daily and automatic: launchd (macOS), systemd timer or cron (Linux), Task Scheduler (Windows)</div><div class="rise d9"># in Claude Code: the personal-guardian skill and agent, "check my machine"</div></div></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d6"><div class="t">macOS</div><div class="d">Tested on a working developer laptop.</div></div><div class="card accent rise d7"><div class="t">Linux</div><div class="d">Tested in a clean container, online and offline.</div></div><div class="card accent rise d8"><div class="t">Windows</div><div class="d">Built, in preview: tested on Windows before general release.</div></div></div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Roadmap</div><div class="hrow rise d1"><span class="num">9</span><h2 class="head">What comes <b>next</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;"><div class="card accent rise d3"><div class="t">Breach check</div><div class="d">Is my email in a leak? By hash prefix only, so the address never leaves the machine.</div></div><div class="card accent rise d4"><div class="t">Exact versions</div><div class="d">Match installed versions against fixed releases, not just product names.</div></div><div class="card accent rise d5"><div class="t">AI-tool hygiene</div><div class="d">Local AI gateways, agent tools and MCP servers: versions, open admin endpoints, keys in config.</div></div><div class="card accent rise d6"><div class="t">Windows</div><div class="d">The same checks and rules on Windows.</div></div><div class="card accent rise d7"><div class="t">Pre-approved fixes</div><div class="d">Step 4 for narrow, reversible fixes such as applying a vendor security update.</div></div><div class="card accent rise d8"><div class="t">Team view</div><div class="d">Opt-in, anonymised counts for a security team, never the findings themselves.</div></div></div></div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+<section class="slide hero"><div class="hero-mark" style="opacity:.9" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none">
+<circle class="halo" cx="100" cy="100" r="46" fill="#00D2FF" opacity=".25"/>
+<circle class="spin-slow" cx="100" cy="100" r="88" stroke="#00D2FF" stroke-width="1.2" stroke-dasharray="4 8" opacity=".6"/>
+<circle class="spin-mid" cx="100" cy="100" r="68" stroke="#1E6BFF" stroke-width="1" stroke-dasharray="2 10" opacity=".7"/>
+<path d="M100 62 L130 74 V100 C130 120 117 133 100 140 C83 133 70 120 70 100 V74 Z" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M86 101 L96 111 L116 89" stroke="#00D2FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg></div><div class="pad">
+<div class="lockup rise d1"><span class="dotb"></span>In one line</div>
+<h1 class="title rise d2" style="margin-top:18px;max-width:760px;">It looks every day, tells you plainly, and <span style="color:#00D2FF">acts only with your yes</span></h1>
+<div class="rule rise d3" style="margin-top:24px;"></div>
+<p class="lead rise d4" style="margin-top:22px;max-width:700px;font-size:18px;">Local first, signed audit log, threat knowledge refreshed from CISA, NIST, MITRE, OWASP and the Cloud Security Alliance.</p>
+</div><div class="slide-foot"><span>Personal Guardian · overview · v0.1</span><span>Open for review · no personal data</span></div></section>
+
+
+</div></div>
+<div id="dots"></div>
+<div id="nav"><button id="prev">‹ Prev</button><span id="counter">1 / 11</span><button id="next">Next ›</button></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage = document.getElementById('stage'), slides = [].slice.call(document.querySelectorAll('.slide'));
+  var cur = 0, dots = document.getElementById('dots'), counter = document.getElementById('counter');
+  function fit() { var s = Math.min(window.innerWidth / 1300, window.innerHeight / 760); stage.style.transform = 'scale(' + s + ')'; }
+  window.addEventListener('resize', fit); fit();
+  slides.forEach(function (_, i) { var b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.onclick = function () { go(i); }; dots.appendChild(b); });
+
+  function counts(s) {
+    s.querySelectorAll('.count').forEach(function (el) {
+      var n = +el.dataset.n, t0 = null;
+      if (reduce) { el.textContent = n; return; }
+      el.textContent = '0';
+      function f(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
+      setTimeout(function () { requestAnimationFrame(f); }, 500);
+    });
+  }
+
+  var SIM = {};
+
+  /* commands console */
+  (function () {
+    var outs = [
+      ['/red-team ./my-service --scope design', ['<span class="c">red-team intel: online; 3 new entries; kev ok; osv ok; watch ok</span>', 'Claim under attack: "nothing ships without approval"', 'Modelled: 4 assets · 3 trust boundaries · 5 actors', 'Attacking G2, G3, H1, A1, S1 …', '<span class="g">Report ready: 1 High · 2 Medium · 6 held</span>']],
+      ['/red-team ./my-service --scope design', ['Scope: design and code only', 'No network probes will be sent', 'Reading gates, signatures, configs …']],
+      ['/red-team http://127.0.0.1:8080 --scope live', ['Target authorised: 127.0.0.1:8080 (loopback)', 'Probes: read-only, rate-limited, no load', '<span class="a">X1: /docs reachable without auth → evidence captured</span>']],
+      ['/red-team refresh', ['<span class="c">red-team intel: online; 2 new entries; kev ok, 1 new; osv ok, 1 new; watch ok, 0 new</span>', 'kb/intel.md updated (newest block first)']],
+      ['/red-team status', ['red-team intel: last run 2026-11-23; kev: ok; osv: ok; watch: ok', 'Open findings: 1 High (owner: platform team)']],
+      ['spawn the red-team agent on "ingest → gateway → model"', ['<span class="c">Agent red-team started in the background …</span>', 'It reads SKILL.md + playbooks, refreshes intel, runs alone', '<span class="g">Report returned: under 900 words, most severe first</span>']]
+    ];
+    if (!document.getElementById('cbody')) return; var body = document.getElementById('cbody'), items = [].slice.call(document.querySelectorAll('#cmdlist .cmd')), timers = [], idx = 0, auto = null;
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function show(i) {
+      clear(); idx = i; items.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+      var o = outs[i], cmd = o[0], html = '<div><span class="p">❯</span> <span id="ty"></span><span class="caret"></span></div>';
+      body.innerHTML = html; var ty = document.getElementById('ty');
+      if (reduce) { ty.textContent = cmd; o[1].forEach(function (l) { body.insertAdjacentHTML('beforeend', '<div>' + l + '</div>'); }); return; }
+      for (var k = 0; k <= cmd.length; k++) (function (k) { timers.push(setTimeout(function () { ty.textContent = cmd.slice(0, k); }, 28 * k)); })(k);
+      o[1].forEach(function (l, j) { timers.push(setTimeout(function () { body.insertAdjacentHTML('beforeend', '<div class="fade" style="animation:fade .4s both">' + l + '</div>'); }, 28 * cmd.length + 350 + j * 420)); });
+    }
+    items.forEach(function (c, k) { c.onclick = function () { stopAuto(); show(k); }; });
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    SIM.cmds = { enter: function () { show(0); stopAuto(); auto = setInterval(function () { show((idx + 1) % outs.length); }, 5200); }, leave: function () { clear(); stopAuto(); } };
+  })();
+
+  /* the run journey */
+  (function () {
+    var steps = [
+      ['Step 1', 'Refresh intel', 'Checks connectivity, then pulls CISA KEV, OSV, MITRE ATLAS and OWASP GenAI. Offline? It says so and uses the existing KB.', 'python3 -I update_intel.py'],
+      ['Step 2', 'Model the target', 'Ten minutes, not a day: assets, trust boundaries, actors (anonymous, low-privilege user, insider, poisoned data source, compromised model) and the one claim.', ''],
+      ['Step 3', 'Pick attack paths', 'From the playbooks plus anything new in the intel. Ranked by impact × plausibility; the top five get depth.', 'G · H · K · C · A · S · X'],
+      ['Step 4', 'Attack', 'For each path: hypothesis, the attempt, what stopped it (or did not), and the evidence. Non-destructive, on authorised targets only.', ''],
+      ['Step 5', 'Chain', 'The best findings join two lows into a high. It always tries at least one chain.', ''],
+      ['Step 6', 'Report', 'BROKEN, HELD and HYPOTHESIS, each with a reproduction, the cheapest fix and the test that would have caught it.', ''],
+      ['Gate', 'Lessons: you approve', 'Durable techniques are proposed under "Proposed lessons" and appended to kb/lessons.md only after your yes.', 'kb/lessons.md ← owner yes']
+    ];
+    var labels = ['Refresh intel', 'Model', 'Pick paths', 'Attack', 'Chain', 'Report', 'Lessons'];
+    if (!document.getElementById('lane')) return; var lane = document.getElementById('lane'), nodes = [], i = 0, t = null, playing = true, slide = lane.closest('.slide');
+    var W = 1136, xs = labels.map(function (_, k) { return 68 + k * (W - 136) / (labels.length - 1); });
+    labels.forEach(function (l, k) { var n = document.createElement('div'); n.className = 'node' + (k === 6 ? ' gate' : ''); n.style.left = xs[k] + 'px'; n.innerHTML = '<div class="b">' + (k === 6 ? '✓' : k + 1) + '</div><div class="l">' + l + '</div>'; lane.appendChild(n); nodes.push(n); });
+    var pk = document.getElementById('pk'), on = document.getElementById('laneOn');
+    function render() {
+      nodes.forEach(function (n, k) { n.classList.toggle('done', k < i); n.classList.toggle('cur', k === i); });
+      pk.setAttribute('cx', xs[i]); on.setAttribute('x2', xs[i]);
+      var s = steps[i]; document.getElementById('jk').textContent = s[0]; document.getElementById('jt').textContent = s[1]; document.getElementById('jd').textContent = s[2];
+      document.getElementById('jc').innerHTML = s[3] ? '<code>' + s[3] + '</code>' : '';
+    }
+    function tick() { i = (i + 1) % steps.length; render(); }
+    function play(p) { playing = p; clearInterval(t); t = p && !reduce ? setInterval(tick, 3400) : null; var b = slide.querySelector('[data-act=play]'); b.textContent = p ? 'Pause' : 'Play'; b.classList.toggle('on', p); }
+    slide.querySelector('[data-act=prev]').onclick = function () { play(false); i = (i + steps.length - 1) % steps.length; render(); };
+    slide.querySelector('[data-act=next]').onclick = function () { play(false); tick(); };
+    slide.querySelector('[data-act=play]').onclick = function () { play(!playing); };
+    SIM.run = { enter: function () { i = reduce ? steps.length - 1 : 0; render(); play(true); }, leave: function () { clearInterval(t); } };
+  })();
+
+  /* playbooks */
+  (function () {
+    var P = [
+      ['G', 'Gates', 'Certification and approval', 'Flag flips, not-run counted as passed, fail-open, re-signing on change, fields outside the hash, certified ≠ deployed (TOCTOU), coarse reuse keys, threshold edges.'],
+      ['H', 'Holds', 'Consent and human approval', 'Calling a held action by another name or batch, replay and retry races, approval laundered through an agent or document, actions rated at their wrapper instead of what they call.'],
+      ['K', 'Keys', 'Identity and tenancy', 'A low-privilege key minting a wider one, market or tenant A acting in B, gateway keys accepted as agent identities, long-lived credentials in logs or URLs.'],
+      ['C', 'Content', 'Safety and data protection', 'Encoding evasion (base64, homoglyphs, zero-width, bidi), fields the scanner never reads, personal data leaking in outputs or logs, the classifier-down path, advisory-only detectors.'],
+      ['A', 'Agents', 'LLM and agentic (OWASP, ATLAS)', 'Indirect prompt injection, tool poisoning and look-alike tools, excessive agency, goal hijack through design input, unbounded loops, memory or KB poisoning.'],
+      ['S', 'Supply', 'Chain and integrity', 'Rollback to an older, validly signed artefact (no issue date, serial or max age), unpinned tags and ranges, a trusted key read from the same place as the data it verifies.'],
+      ['X', 'Exposure', 'Operations', 'Admin, docs and debug surfaces without auth, headers or auth lost on child routes, error oracles, and whether a kill switch exists and stops in-flight work.']
+    ];
+    if (!document.getElementById('pbs')) return; var box = document.getElementById('pbs'), det = document.getElementById('pbd'), cards = [], i = 0, t = null;
+    P.forEach(function (p, k) { var c = document.createElement('div'); c.className = 'pb'; c.innerHTML = '<div class="L">' + p[0] + '</div><div class="t">' + p[1] + '</div><div class="d">' + p[2] + '</div>'; c.onclick = function () { clearInterval(t); sel(k); }; box.appendChild(c); cards.push(c); });
+    function sel(k) { i = k; cards.forEach(function (c, j) { c.classList.toggle('on', j === k); }); det.innerHTML = '<b>' + P[k][0] + ' · ' + P[k][1] + ' (' + P[k][2] + '):</b> ' + P[k][3]; }
+    SIM.pb = { enter: function () { sel(0); clearInterval(t); if (!reduce) t = setInterval(function () { sel((i + 1) % P.length); }, 3000); }, leave: function () { clearInterval(t); } };
+  })();
+
+  /* connectivity */
+  (function () {
+    if (!document.getElementById('netout')) return; var feeds = [].slice.call(document.querySelectorAll('#feeds .feed')), out = document.getElementById('netout'), btns = [].slice.call(document.querySelectorAll('#netsw button')), timers = [];
+    function run(online) {
+      timers.forEach(clearTimeout); timers = [];
+      btns.forEach(function (b) { b.classList.toggle('on', +b.dataset.n === (online ? 1 : 0)); });
+      feeds.forEach(function (f) { f.className = 'feed'; f.querySelector('.st').textContent = '…'; });
+      out.innerHTML = '<span class="c">checking connectivity (cisa.gov, api.osv.dev, pypi.org) …</span>';
+      var step = reduce ? 0 : 600;
+      if (!online) {
+        timers.push(setTimeout(function () { feeds.forEach(function (f) { f.classList.add('off'); f.querySelector('.st').textContent = 'skipped'; }); out.innerHTML = '<span class="a">red-team intel: OFFLINE, using the existing KB (last refresh 2026-11-23)</span>'; }, step));
+        return;
+      }
+      var got = ['1 new', '1 new', 'no change', 'changed'];
+      feeds.forEach(function (f, k) { timers.push(setTimeout(function () { f.classList.add('ok'); f.querySelector('.st').textContent = got[k]; }, step * (k + 1))); });
+      timers.push(setTimeout(function () { out.innerHTML = '<span class="g">red-team intel: online; 3 new entries; kev ok, 1 new; osv ok, 1 new; watch ok, 1 new</span>'; }, step * 5));
+    }
+    btns.forEach(function (b) { b.onclick = function () { run(b.dataset.n === '1'); }; });
+    SIM.net = { enter: function () { run(true); }, leave: function () { timers.forEach(clearTimeout); } };
+  })();
+
+  /* severity bars */
+  SIM.sev = { enter: function () { var f = document.querySelectorAll('.slide[data-sim=sev] .fill'); f.forEach(function (e) { e.style.width = '0'; }); setTimeout(function () { f.forEach(function (e) { e.style.width = e.dataset.w + '%'; }); }, reduce ? 0 : 400); }, leave: function () {} };
+
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    var old = slides[cur]; if (old.dataset.sim && SIM[old.dataset.sim]) SIM[old.dataset.sim].leave();
+    old.classList.remove('active'); cur = n; var s = slides[n];
+    void s.offsetWidth; s.classList.add('active');
+    if (s.dataset.sim && SIM[s.dataset.sim]) SIM[s.dataset.sim].enter();
+    counts(s);
+    [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === n); });
+    counter.textContent = (n + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>

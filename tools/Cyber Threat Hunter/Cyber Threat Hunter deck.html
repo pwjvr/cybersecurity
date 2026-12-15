@@ -1,0 +1,1263 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ===== OneApp-style skin (independent programme; no operator branding) ===== */
+:root{--oa-bg:#f5f7fb;--oa-bg2:#eaeef6;--oa-card:#fff;--oa-border:#d4dce8;--oa-text:#1a2233;--oa-muted:#5a6a85;--oa-a1:#0088cc;--oa-a2:#6244d6;--oa-a3:#00a86b;--oa-grad:linear-gradient(135deg,#00d4ff,#7c5cff);
+ --red:#0088cc;--red-dark:#6244d6;--vf-red:#0088cc;--vf-red-deep:#6244d6;--accent:#0088cc;--tint:#e8f4fb;--panel:#f8fafd;--surface-alt:#eef2f8;--line:#d4dce8;
+ --ink:#1a2233;--ink-2:#2a3654;--muted:#5a6a85;--sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--font-light:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;--backdrop:#0a0e1a;
+ --oa-x:0;--red-gradient:radial-gradient(ellipse at 20% 20%,rgba(124,92,255,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(0,212,255,.28),transparent 55%),#0a0e1a}
+html,body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important}
+body.oa-deck{background:#0a0e1a}
+.slide{background:var(--oa-bg) !important}
+.card,.scard,.layer-card,.lnode,.console,.callout,.tag,.ctrl button,.tbl,.opbox,.vpanel,.vtile,.xt,.chip,.mini,.jpanel,.note,.call,table{border-radius:12px !important}
+.num{border-radius:8px !important;background:var(--oa-grad) !important}
+.console{background:#060911 !important;box-shadow:0 0 24px rgba(0,212,255,.18) !important}
+.callout{border-left-color:#7c5cff !important;background:#eef2f8 !important}
+h2.head b,.vhead b{background:linear-gradient(135deg,#0088cc,#6244d6);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.slide.hero,.slide.red,.cover{background:var(--red-gradient) !important;color:#e6edf7 !important;overflow:hidden}
+.cover{position:relative}
+.slide.hero::before,.slide.red::before,.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(42,54,84,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(42,54,84,.35) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);animation:oaGrid 30s linear infinite;pointer-events:none}
+  .brand-lockup span{color:#00d4ff !important}
+@keyframes oaGrid{to{background-position:48px 48px,48px 48px}}
+.oa-radar{position:absolute;right:110px;top:50%;width:300px;height:300px;margin-top:-150px;pointer-events:none;z-index:0}
+.oa-radar i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(0,212,255,.55);animation:oaPing 3.6s ease-out infinite}
+.oa-radar i:nth-child(2){animation-delay:1.2s}.oa-radar i:nth-child(3){animation-delay:2.4s}
+.oa-radar b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#00ffa3;box-shadow:0 0 24px #00ffa3}
+.oa-radar s{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,212,255,.35),transparent 25%);animation:oaSweep 4s linear infinite}
+@keyframes oaPing{from{transform:scale(.15);opacity:1}to{transform:scale(1);opacity:0}}@keyframes oaSweep{to{transform:rotate(360deg)}}
+.xsm,.xlens,.hero-mark,.smbig,.hb,.cover__mark,.badge,.brand-lockup img,img[data-logo],img[data-badge],.tagl img{display:none !important}
+</style></head><body class="oa-deck">
+<title>Cyber Threat Hunter</title>
+<style>
+
+  /* Layout: fixed 1280x720 slide stage scaled to fit, light slides over a dark backdrop (deliberate single-theme deck) */
+  :root {
+    --red: #0088cc; --red-dark: #6244d6; --ink: #16161A; --ink-2: #2B2B33;
+    --muted: #63636B; --line: #E6E6EA; --panel: #F7F7F9; --white: #FFFFFF;
+    --live: #12894A; --cf: #F38020; --aws: #232F3E; --backdrop: #0E0E12; --tint: #e8f4fb;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--backdrop); font-family: var(--sans); overflow: hidden; }
+
+  #stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center center; box-shadow: 0 24px 64px rgba(0,0,0,0.5); border-radius: 6px; overflow: hidden; background: var(--white); color-scheme: light; }
+  .slide { position: absolute; inset: 0; display: none; background: var(--white); color: var(--ink); }
+  .slide.active { display: block; }
+  .pad { position: absolute; inset: 0; padding: 58px 72px 70px; display: flex; flex-direction: column; }
+
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+  h1.title { margin: 0; font-size: 60px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  h2.head { margin: 0; font-size: 36px; line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; max-width: 960px; text-wrap: balance; }
+  p.lead { margin: 0; font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 980px; }
+  p.body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 980px; }
+  .strong { color: var(--ink); font-weight: 700; }
+  .rule { width: 68px; height: 5px; background: var(--red); border-radius: 3px; flex: none; }
+  .num { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--red); color: #fff; font-size: 17px; font-weight: 800; }
+  .hrow { display: flex; align-items: center; gap: 14px; }
+  .slide-foot { position: absolute; left: 72px; right: 72px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9AA2; border-top: 1px solid var(--line); padding-top: 11px; }
+
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .chip .dotm { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .chip.url { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 7px; }
+  .card .t { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .card .d { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  .card.accent { border-left: 4px solid var(--red); }
+  .kpi { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: var(--red); line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi-l { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  .callout { border-left: 5px solid var(--red); background: var(--panel); border-radius: 0 12px 12px 0; padding: 14px 22px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .tbl th { text-align: left; background: var(--red); color: #fff; font-weight: 700; padding: 9px 12px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+  .tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; line-height: 1.42; }
+  .tbl tr:nth-child(even) td { background: #FAFAFC; }
+  .tbl td:first-child { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .tbl td.pick, .tbl th.pick { background: var(--tint) !important; }
+  .tbl th.pick { background: var(--red-dark) !important; }
+  .tbl .muted { color: #A0A0A8; }
+  .tag { display:inline-block; font-size: 11px; font-weight: 700; letter-spacing:.06em; text-transform: uppercase; color: var(--red); background: var(--tint); border:1px solid #FFD5D5; border-radius: 6px; padding: 3px 8px; }
+  .tag.ok { color: var(--live); background: #EAF7EF; border-color: #C5E8D2; }
+  .tag.cf { color: #B4560A; background: #eef2f8; border-color: #FBD9B8; }
+  .tag.aws { color: var(--aws); background: #EEF1F5; border-color: #D5DCE5; }
+
+  /* motion layer */
+  @keyframes fxRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fxFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fxPop { 0% { opacity: 0; transform: scale(.86); } 60% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes fxWipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .slide.active .rise { animation: fxRise .68s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.active .fade { animation: fxFade .6s ease-out both; }
+  .slide.active .pop { animation: fxPop .6s cubic-bezier(.2,.8,.25,1) both; }
+  .slide.active .wipe { transform-origin: left center; animation: fxWipe .7s cubic-bezier(.2,.7,.2,1) both; }
+  .d1 { animation-delay: .08s !important; } .d2 { animation-delay: .18s !important; } .d3 { animation-delay: .28s !important; }
+  .d4 { animation-delay: .38s !important; } .d5 { animation-delay: .48s !important; } .d6 { animation-delay: .58s !important; }
+  .d7 { animation-delay: .68s !important; } .d8 { animation-delay: .78s !important; } .d9 { animation-delay: .88s !important; }
+
+  @keyframes fxHalo { 0% { transform: scale(.85); opacity: .75; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes fxBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes fxSpin { to { transform: rotate(360deg); } }
+  .halo { transform-box: fill-box; transform-origin: center; animation: fxHalo 2.9s ease-out infinite; }
+  .breath { transform-box: fill-box; transform-origin: center; animation: fxBreath 3.2s ease-in-out infinite; }
+  .spin-slow { transform-box: fill-box; transform-origin: center; animation: fxSpin 48s linear infinite; }
+  .spin-mid { transform-box: fill-box; transform-origin: center; animation: fxSpin 16s linear infinite; }
+  .slide.active .ctx { animation: fxPop .55s cubic-bezier(.2,.8,.25,1) both, ctxGlow 8s ease-out infinite; }
+  @keyframes ctxGlow { 0% { box-shadow: 0 0 0 0 rgba(0,136,204,0); } 7% { box-shadow: 0 0 0 6px rgba(0,136,204,.14); } 24%, 100% { box-shadow: 0 0 0 14px rgba(0,136,204,0); } }
+  .slide.active .c2 { animation-delay: .1s, 2s !important; }
+  .slide.active .c3 { animation-delay: .2s, 4s !important; }
+  .slide.active .c4 { animation-delay: .3s, 6s !important; }
+  .ping-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); display: inline-block; position: relative; flex: none; }
+  .ping-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red); animation: fxHalo 2.2s ease-out infinite; }
+  @keyframes dash { to { stroke-dashoffset: -13; } }
+
+  /* hero */
+  .hero { background: linear-gradient(115deg, #16161A 0%, #2A0B0B 58%, #4A0000 100%); color: #fff; }
+  .hero .pad { padding: 72px 82px; }
+  .hero-mark { position: absolute; right: -120px; top: -110px; width: 640px; height: 640px; }
+  .hero-mark .rings { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+  .mark-logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .mark-logo img { width: 46%; height: auto; display: block; opacity: .9; filter: drop-shadow(0 10px 34px rgba(0,136,204,.5)); }
+  .brand-lockup { display: flex; align-items: center; gap: 14px; }
+  .brand-lockup img { height: 44px; width: auto; display: block; }
+  .brand-lockup span { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7fd8ff; }
+
+  /* per-slide logo badge with spinning rings */
+  .badge { position: absolute; right: 64px; top: 40px; width: 72px; height: 72px; perspective: 400px; z-index: 5; }
+  .badge img, .badge .r { position: absolute; left: 3px; top: 3px; width: 66px; height: 66px; border-radius: 50%; }
+  .badge img { background: #fff; }
+  .badge .r { border: 4px solid var(--red); animation: badgeSpin 6s linear infinite; }
+  .badge .r2 { border-width: 2px; opacity: .45; animation-delay: -1.5s; }
+  @keyframes badgeSpin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+
+  /* three-layer proposal */
+  .layers { display: grid; grid-template-columns: 1fr 46px 1fr 46px 1fr; align-items: stretch; margin-top: 26px; }
+  .layer-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+  .layer-card .k { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .layer-card .t { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+  .layer-card ul { margin: 2px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .layer-card .foot { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .arrow { display: flex; align-items: center; justify-content: center; }
+  .arrow svg { width: 40px; height: 20px; overflow: visible; }
+  .arrow line { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 7 6; animation: dash .8s linear infinite; }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 210px 40px 1fr 40px 1.15fr 40px 1.15fr; align-items: stretch; margin-top: 22px; }
+  .zone { position: relative; border-radius: 16px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .zone .zl { position: absolute; top: -10px; left: 14px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: #fff; padding: 0 6px; }
+  .zone.entry { border: 1.5px solid var(--line); }
+  .zone.cfz { border: 1.5px dashed var(--cf); }
+  .zone.cfz .zl { color: #B4560A; }
+  .zone.acq { border: 1.5px solid var(--red); background: linear-gradient(180deg, var(--tint), #fff 60%); }
+  .zone.acq .zl { color: var(--red); }
+  .zone.lms { border: 1.5px solid var(--aws); background: linear-gradient(180deg, #EEF1F5, #fff 60%); }
+  .zone.lms .zl { color: var(--aws); }
+  .zone .t { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+  .zone .s { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .zone .items { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .zone .it { font-size: 12.5px; line-height: 1.35; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,.85); border: 1px solid var(--line); color: var(--ink-2); }
+  .zone .it b { color: var(--ink); }
+  .zone .base { margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+
+  /* journey */
+  .jsub { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 12px; }
+  .ctrl { display: inline-flex; gap: 8px; }
+  .ctrl button { font: inherit; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .ctrl button:hover { border-color: var(--red); color: var(--red); }
+  button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  .lane { position: relative; width: 1136px; height: 100px; margin-top: 14px; flex: none; }
+  .lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .lnode { position: absolute; top: 0; height: 68px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 9px 12px; transition: border-color .3s, box-shadow .3s, background .3s; }
+  .lnode .t { font-size: 14px; font-weight: 800; line-height: 1.2; letter-spacing: -0.005em; }
+  .lnode .d { font-size: 11.5px; color: var(--muted); line-height: 1.3; margin-top: 3px; }
+  .lnode.on { border-color: var(--red); background: var(--tint); box-shadow: 0 0 0 4px rgba(0,136,204,.12); }
+  .lnode.k-cf { border-style: dashed; border-color: var(--cf); }
+  .lnode.k-cf.on { border-color: var(--red); }
+  .track { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+  .stub { stroke: var(--line); stroke-width: 1.5; }
+  .stop { fill: #fff; stroke: #C9C9D0; stroke-width: 2; transition: fill .3s, stroke .3s; }
+  .stop.on { fill: var(--red); stroke: var(--red); }
+  .seg-on { stroke: var(--red); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 6; animation: dash .8s linear infinite; }
+  .packet { fill: var(--red); stroke: #fff; stroke-width: 2.5; }
+  .self-halo { fill: var(--red); opacity: 0; }
+  .self-halo.on { animation: fxHalo 1.6s ease-out infinite; }
+
+  .jbody { display: grid; grid-template-columns: 500px 1fr; gap: 36px; margin-top: 16px; align-items: start; }
+  .devcol { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .devcap { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .jpanel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .jcap { min-height: 104px; }
+  .jcap .stepk { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .jcap h3 { margin: 4px 0 6px; font-size: 23px; line-height: 1.15; font-weight: 800; letter-spacing: -0.015em; }
+  .jcap p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; counter-reset: s; }
+  .steps button { width: 100%; text-align: left; font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 0; border-left: 3px solid var(--line); padding: 5px 8px 5px 10px; cursor: pointer; display: grid; grid-template-columns: 1.5em 1fr; gap: 2px; }
+  .steps button::before { counter-increment: s; content: counter(s); font-weight: 800; }
+  .steps button[aria-current="step"] { color: var(--ink); border-left-color: var(--red); font-weight: 700; background: var(--panel); }
+  .steps button[aria-current="step"]::before { color: var(--red); }
+  .jnote { font-size: 12.5px; color: var(--muted); display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* browser mockup */
+  .browser { width: 500px; height: 312px; border-radius: 12px; background: #fff; border: 1px solid #D9D9DF; box-shadow: 0 14px 34px rgba(22,22,26,.13); overflow: hidden; display: flex; flex-direction: column; }
+  .bbar { height: 38px; background: #EFEFF2; display: flex; align-items: center; gap: 10px; padding: 0 12px; flex: none; }
+  .bdots { display: flex; gap: 5px; }
+  .bdots i { width: 9px; height: 9px; border-radius: 50%; background: #CFCFD6; display: block; }
+  .addr { flex: 1; height: 24px; border-radius: 7px; background: #fff; display: flex; align-items: center; gap: 6px; padding: 0 9px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: var(--ink-2); overflow: hidden; white-space: nowrap; min-width: 0; }
+  .addr .lock { width: 8px; height: 9px; border: 1.5px solid #8A8A92; border-radius: 2px; flex: none; }
+  .addr span { overflow: hidden; text-overflow: ellipsis; transition: color .3s; }
+  .addr.flash span { color: var(--red); }
+  .zr { font-family: var(--sans); font-size: 10px; font-weight: 800; color: var(--live); background: #EAF7EF; border: 1px solid #C5E8D2; border-radius: 999px; padding: 2px 7px; flex: none; }
+  .bview { position: relative; flex: 1; overflow: hidden; }
+  .scr { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .scr.show { opacity: 1; }
+
+  /* site screens */
+  .sitehead { height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 800; }
+  .sitehead .brand { display: flex; align-items: center; gap: 6px; }
+  .sitehead .brand img { width: 16px; height: 16px; }
+  .sitehead .nav { display: flex; gap: 10px; color: var(--muted); font-weight: 600; font-size: 10px; }
+  .herob { margin: 10px 14px 0; border-radius: 10px; background: linear-gradient(115deg, #6244d6, #0088cc); color: #fff; padding: 14px 16px; }
+  .herob .h { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .herob .s { font-size: 11px; opacity: .9; margin-top: 2px; }
+  .ptiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 14px 0; }
+  .ptile { border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 10.5px; font-weight: 800; }
+  .ptile i { display: block; width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 5px; background: var(--red); color: #fff; font-style: normal; font-size: 11px; line-height: 22px; }
+  .ptile.hl { border-color: var(--red); background: var(--tint); }
+  .lines { margin: 10px 14px 0; display: grid; gap: 6px; }
+  .lines i { display: block; height: 6px; border-radius: 3px; background: #ECECF0; }
+  .lines i:nth-child(2) { width: 82%; } .lines i:nth-child(3) { width: 64%; }
+  .crumb { font-size: 10px; color: var(--muted); margin: 10px 14px 0; }
+  .ph { font-size: 17px; font-weight: 800; margin: 2px 14px 0; letter-spacing: -0.01em; }
+  .bands { display: flex; gap: 6px; margin: 9px 14px 0; }
+  .bands span { font-size: 10px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; color: var(--ink-2); }
+  .bands span.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .guides { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin: 10px 14px 0; }
+  .guide { border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 10px; font-weight: 700; line-height: 1.3; }
+  .guide small { display: block; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .cta { margin: 12px 14px 0; display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 7px 14px; position: relative; }
+  .cta::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--red); opacity: 0; }
+  .scr.show .cta.pulse::after { animation: ctaPulse 1.6s ease-out infinite; }
+  @keyframes ctaPulse { 0% { opacity: .7; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.18); } }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 0 30px; }
+  .spinner { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #ECECF0; border-top-color: var(--red); animation: fxSpin .9s linear infinite; }
+  .center .h { font-size: 15px; font-weight: 800; }
+  .center .s { font-size: 11.5px; color: var(--muted); line-height: 1.45; max-width: 330px; }
+  .handpill { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .handpill span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; color: var(--ink-2); }
+  .lmshead { height: 30px; background: var(--aws); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 11px; font-weight: 800; }
+  .lmshead small { font-weight: 600; opacity: .8; }
+  .form { margin: 12px 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; }
+  .fld label { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .fld .in { height: 26px; border: 1px solid #D5D5DC; border-radius: 6px; font-size: 11.5px; display: flex; align-items: center; padding: 0 8px; font-weight: 600; gap: 4px; }
+  .otp { display: flex; gap: 5px; }
+  .otp i { width: 24px; height: 26px; border: 1px solid #D5D5DC; border-radius: 6px; font-style: normal; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: transparent; transition: color .2s, border-color .2s; }
+  .scr.show .otp i { animation: otpIn .01s linear forwards; }
+  .scr.show .otp i:nth-child(1) { animation-delay: .6s; } .scr.show .otp i:nth-child(2) { animation-delay: .8s; } .scr.show .otp i:nth-child(3) { animation-delay: 1s; }
+  .scr.show .otp i:nth-child(4) { animation-delay: 1.2s; } .scr.show .otp i:nth-child(5) { animation-delay: 1.4s; }
+  @keyframes otpIn { to { color: var(--ink); border-color: var(--red); } }
+  .rolechips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rolechips span { font-size: 10px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+  .rolechips span.sel { background: var(--red); color: #fff; border-color: var(--red); }
+  .formnote { grid-column: 1 / -1; font-size: 10px; color: var(--muted); }
+  .mods { margin: 10px 14px 0; display: grid; gap: 7px; }
+  .mod { display: grid; grid-template-columns: 26px 1fr 64px; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 11px; font-weight: 700; }
+  .mod i { width: 26px; height: 26px; border-radius: 7px; background: var(--tint); color: var(--red); font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .mod small { display: block; font-weight: 600; color: var(--muted); font-size: 9.5px; margin-top: 1px; }
+  .bar { height: 6px; border-radius: 3px; background: #ECECF0; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: var(--live); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .scr.show .bar b { width: var(--w); }
+  .lmscat { margin: 10px 14px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .lmscat .h { font-size: 15px; font-weight: 800; }
+  .lmscat small { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .tick { width: 44px; height: 44px; border-radius: 50%; background: var(--live); position: relative; flex: none; }
+  .tick::after { content: ""; position: absolute; left: 16px; top: 8px; width: 10px; height: 20px; border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+  .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 440px; }
+  .act { border: 1px solid var(--line); border-radius: 9px; padding: 9px 8px; font-size: 10.5px; font-weight: 800; text-align: left; line-height: 1.3; }
+  .act small { display: block; font-weight: 600; color: var(--muted); font-size: 9.5px; margin-top: 3px; }
+  .act.p { border-color: var(--red); background: var(--tint); }
+
+  /* phone mockup */
+  .phonerow { display: grid; grid-template-columns: 1fr 176px 1fr; gap: 18px; align-items: center; width: 500px; }
+  .sidenote { display: flex; flex-direction: column; gap: 10px; }
+  .sidenote .card { padding: 10px 12px; gap: 3px; border-radius: 10px; }
+  .sidenote .card .t { font-size: 12.5px; }
+  .sidenote .card .d { font-size: 11px; line-height: 1.4; }
+  .phone { width: 176px; height: 330px; background: #1D242D; border-radius: 28px; padding: 8px; box-shadow: 0 14px 34px rgba(22,22,26,.2); }
+  .pscreen { position: relative; height: 100%; border-radius: 21px; overflow: hidden; background: #fff; }
+  .pbar { height: 34px; background: var(--red); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+  .pbar small { font-size: 9px; font-weight: 700; opacity: .9; }
+  .pbar.web { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 9px; gap: 6px; }
+  .pbar.web small { color: var(--live); opacity: 1; }
+  .pbar.lms { background: var(--aws); font-size: 10.5px; }
+  .pv { position: absolute; inset: 34px 0 0; padding: 9px; }
+  .pv .hi { font-size: 11px; font-weight: 800; margin-bottom: 7px; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pgrid i { display: block; height: 38px; border-radius: 8px; background: #F0F0F3; }
+  .sncard { margin-top: 8px; border-radius: 10px; background: linear-gradient(120deg, #6244d6, #0088cc); color: #fff; padding: 10px; position: relative; }
+  .sncard b { display: block; font-size: 12.5px; }
+  .sncard small { font-size: 9.5px; opacity: .92; display: block; margin-top: 2px; line-height: 1.35; }
+  .scr.show .sncard { animation: snGlow 1.8s ease-out infinite; }
+  @keyframes snGlow { 0% { box-shadow: 0 0 0 0 rgba(0,136,204,.45); } 100% { box-shadow: 0 0 0 10px rgba(0,136,204,0); } }
+  .mini-hero { border-radius: 8px; background: linear-gradient(115deg, #6244d6, #0088cc); color: #fff; padding: 8px 9px; font-size: 11.5px; font-weight: 800; }
+  .mini-hero small { display: block; font-size: 8.5px; font-weight: 600; opacity: .9; }
+  .ptiles2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 7px; }
+  .ptiles2 span { border: 1px solid var(--line); border-radius: 7px; font-size: 9.5px; font-weight: 800; padding: 7px 6px; display: flex; align-items: center; gap: 5px; }
+  .ptiles2 span i { width: 14px; height: 14px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-size: 8px; display: flex; align-items: center; justify-content: center; }
+  .ptiles2 span.hl { border-color: var(--red); background: var(--tint); }
+  .pcenter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 0 14px; }
+  .pcenter .h { font-size: 12px; font-weight: 800; line-height: 1.3; }
+  .pcenter .s { font-size: 9.5px; color: var(--muted); line-height: 1.4; }
+  .statusic { width: 40px; height: 40px; border-radius: 50%; border: 4px solid #ECECF0; border-top-color: var(--red); animation: fxSpin .9s linear infinite; position: relative; }
+  .scr.show .statusic { animation: fxSpin .8s linear 2, toOk .01s linear 1.6s forwards; }
+  .statusic::after { content: ""; position: absolute; left: 11px; top: 4px; width: 9px; height: 17px; border: solid #fff; border-width: 0 3.5px 3.5px 0; transform: rotate(45deg); opacity: 0; }
+  .scr.show .statusic::after { animation: fxFade .2s linear 1.6s forwards; }
+  @keyframes toOk { to { border-color: var(--live); background: var(--live); } }
+  .pmods { display: grid; gap: 5px; }
+  .pmod { border: 1px solid var(--line); border-radius: 7px; padding: 6px 7px; font-size: 9.5px; font-weight: 800; }
+  .pmod .bar { margin-top: 5px; height: 4px; }
+  .toggles { display: grid; gap: 7px; margin-top: 4px; }
+  .tg { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 9.5px; font-weight: 800; }
+  .tg small { display: block; font-weight: 600; color: var(--muted); font-size: 8.5px; }
+  .sw { width: 28px; height: 16px; border-radius: 999px; background: #D5D5DC; position: relative; flex: none; transition: background .3s; }
+  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .3s; }
+  .scr.show .sw { animation: swOn .3s linear forwards; }
+  .scr.show .sw::after { animation: swKnob .3s linear forwards; }
+  .scr.show .tg:nth-child(1) .sw, .scr.show .tg:nth-child(1) .sw::after { animation-delay: .7s; }
+  .scr.show .tg:nth-child(2) .sw, .scr.show .tg:nth-child(2) .sw::after { animation-delay: 1.3s; }
+  .scr.show .tg:nth-child(3) .sw, .scr.show .tg:nth-child(3) .sw::after { animation-delay: 1.9s; }
+  @keyframes swOn { to { background: var(--live); } }
+  @keyframes swKnob { to { transform: translateX(12px); } }
+  .callc { border-radius: 10px; border: 1.5px solid var(--red); padding: 9px; text-align: center; }
+  .callc .n { font-size: 26px; font-weight: 800; color: var(--red); letter-spacing: -0.02em; line-height: 1.05; }
+  .callc small { display: block; font-size: 9px; color: var(--muted); font-weight: 600; }
+  .callbtn { margin-top: 7px; background: var(--live); color: #fff; border-radius: 999px; font-size: 10px; font-weight: 800; padding: 5px 0; }
+  .plist { margin-top: 7px; display: grid; gap: 5px; }
+  .plist span { border: 1px solid var(--line); border-radius: 7px; font-size: 9.5px; font-weight: 700; padding: 6px 7px; }
+
+  /* funnel */
+  .funnel { display: flex; flex-direction: column; gap: 9px; }
+  .frow { display: grid; grid-template-columns: 200px 1fr 120px; gap: 14px; align-items: center; }
+  .frow .lab { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .frow .lab small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .ftrack { height: 30px; background: var(--panel); border-radius: 8px; position: relative; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .fill.red { background: linear-gradient(90deg, var(--red-dark), var(--red)); }
+  .fill.aws { background: linear-gradient(90deg, #1A2430, #3A4B60); }
+  .fill.ok { background: linear-gradient(90deg, #0D6B39, var(--live)); }
+
+  /* timeline */
+  .tl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 8px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 10px; right: 10px; top: 13px; height: 3px; background: var(--line); }
+  .tlw { position: relative; padding-right: 14px; }
+  .tlw .dot { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--red); position: relative; z-index: 1; }
+  .tlw.last .dot { background: var(--red); }
+  .tlw .w { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-top: 9px; }
+  .tlw .t { font-size: 14px; font-weight: 800; margin-top: 3px; }
+  .tlw .d { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+
+  /* nav chrome */
+  #nav { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 30; }
+  .nav-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.14); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s ease; }
+  .nav-btn:hover { background: rgba(255,255,255,0.28); }
+  .nav-btn:disabled { opacity: .28; cursor: default; }
+  #counter { font-size: 13px; letter-spacing: 0.08em; color: rgba(255,255,255,0.78); min-width: 70px; text-align: center; font-variant-numeric: tabular-nums; }
+  #dots { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 8px; z-index: 30; }
+  .dot-n { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; border: none; padding: 0; transition: background .15s ease, transform .15s ease; }
+  .dot-n:hover { background: rgba(255,255,255,0.55); }
+  .dot-n.active { background: var(--red); transform: scale(1.35); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .scr.show .bar b { width: var(--w); } }
+/* ---------- CAMARA deck additions ---------- */
+  .crumbk { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .amber { --amb: #B7791F; }
+  .tag.amb { color: #8A5A12; background: #FFF6E5; border-color: #F5DDAE; }
+  .tag.dark { color: #fff; background: var(--ink); border-color: var(--ink); }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  /* two worlds */
+  .worlds { width: 1136px; height: 232px; margin-top: 16px; flex: none; }
+  .worlds .pill { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+  .worlds .pill.m { fill: var(--panel); }
+  .worlds .pt { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--ink-2); }
+  .worlds .pt.s { font-size: 11.5px; }
+  .worlds .pt b, .worlds .code { font-weight: 800; fill: var(--red); }
+  .flowline { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: .55; animation: dash 1s linear infinite; }
+  .flowline.in { animation-direction: normal; }
+  .pk { fill: var(--red); }
+  .hublab { font-family: var(--sans); font-size: 15px; font-weight: 800; fill: #fff; }
+  .hubsub { font-family: var(--sans); font-size: 10px; font-weight: 700; fill: #FFD5D5; letter-spacing: .08em; }
+  .sidelab { font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: .12em; fill: var(--muted); }
+
+  /* console mockup */
+  .console { width: 500px; height: 312px; border-radius: 12px; background: #16161A; box-shadow: 0 14px 34px rgba(22,22,26,.25); overflow: hidden; display: flex; flex-direction: column; color: #E4E4EA; }
+  .cbar { height: 34px; background: #24242B; display: flex; align-items: center; gap: 10px; padding: 0 12px; flex: none; font-size: 11px; color: #9A9AA2; }
+  .cbar .bdots i { background: #4A4A52; }
+  .cbar b { color: #fff; font-weight: 700; }
+  .cbar .zr { margin-left: auto; color: #7fd8ff; background: rgba(0,136,204,.14); border-color: rgba(0,136,204,.35); }
+  .cview { position: relative; flex: 1; overflow: hidden; }
+  .cl { position: absolute; inset: 0; padding: 14px 16px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.6; white-space: pre; }
+  .cl .c-in { color: #7fd8ff; font-weight: 700; }
+  .cl .c-out { color: #7FD8A4; font-weight: 700; }
+  .cl .c-k { color: #9AB8FF; }
+  .cl .c-dim { color: #7A7A84; }
+  .cl .c-hi { color: #fff; font-weight: 700; }
+  .cl .c-red { color: #FF5A5A; font-weight: 700; }
+  .cl .ln { display: block; opacity: 0; }
+  .scr.show .ln { animation: fxRise .4s ease-out forwards; }
+  .scr.show .ln:nth-child(2) { animation-delay: .15s; } .scr.show .ln:nth-child(3) { animation-delay: .3s; } .scr.show .ln:nth-child(4) { animation-delay: .45s; }
+  .scr.show .ln:nth-child(5) { animation-delay: .6s; } .scr.show .ln:nth-child(6) { animation-delay: .75s; } .scr.show .ln:nth-child(7) { animation-delay: .9s; }
+  .scr.show .ln:nth-child(8) { animation-delay: 1.05s; } .scr.show .ln:nth-child(9) { animation-delay: 1.2s; } .scr.show .ln:nth-child(10) { animation-delay: 1.35s; }
+  .scr.show .ln:nth-child(11) { animation-delay: 1.5s; } .scr.show .ln:nth-child(12) { animation-delay: 1.65s; }
+  .guards { position: absolute; inset: 0; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; align-content: start; }
+  .guards .gh { grid-column: 1 / -1; font-size: 11px; color: #9A9AA2; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin-bottom: 2px; }
+  .g { display: flex; align-items: center; gap: 8px; border: 1px solid #2E2E36; border-radius: 7px; padding: 6px 8px; font-size: 11.5px; font-weight: 600; color: #B9B9C2; transition: border-color .25s, background .25s, color .25s; }
+  .g .n { width: 18px; height: 18px; border-radius: 5px; background: #2E2E36; color: #9A9AA2; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; transition: background .25s, color .25s; }
+  .g .st { margin-left: auto; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: #5A5A64; }
+  .g.ok { color: #fff; border-color: #1F5A39; background: rgba(18,137,74,.12); }
+  .g.ok .n { background: var(--live); color: #fff; }
+  .g.ok .st { color: #7FD8A4; }
+  .g.hold { color: #fff; border-color: #8A5A12; background: rgba(245,166,35,.14); }
+  .g.hold .n { background: #F5A623; color: #16161A; }
+  .g.hold .st { color: #F5C26B; }
+  .mktgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; white-space: normal; }
+  .mk { border: 1px solid #2E2E36; border-radius: 8px; padding: 7px 8px; font-size: 10.5px; color: #6A6A74; font-family: var(--sans); font-weight: 700; }
+  .mk b { display: block; font-size: 14px; color: #6A6A74; }
+  .mk.on { border-color: var(--red); background: rgba(0,136,204,.14); color: #FFB3B3; }
+  .mk.on b { color: #fff; }
+  .chain { display: flex; gap: 8px; margin-top: 12px; white-space: normal; }
+  .blk { flex: 1; border: 1px solid #2E2E36; border-radius: 8px; padding: 7px 8px; font-size: 10px; color: #9A9AA2; opacity: 0; }
+  .blk b { display: block; color: #fff; font-size: 11px; }
+  .blk.new { border-color: var(--live); background: rgba(18,137,74,.12); }
+  .scr.show .blk { animation: fxPop .5s ease-out forwards; }
+  .scr.show .blk:nth-child(1) { animation-delay: 1.1s; } .scr.show .blk:nth-child(2) { animation-delay: 1.3s; } .scr.show .blk:nth-child(3) { animation-delay: 1.5s; }
+
+  /* layers */
+  .layers7 { position: relative; display: flex; flex-direction: column; gap: 7px; margin-top: 18px; }
+  .layers7::before { content: ""; position: absolute; left: 19px; top: 18px; bottom: 18px; width: 3px; background: var(--line); border-radius: 2px; }
+  .lyr { position: relative; display: grid; grid-template-columns: 40px 230px 1fr 110px; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px 9px 0; background: #fff; }
+  .lyr .mkr { width: 40px; display: flex; justify-content: center; }
+  .lyr .mkr i { width: 26px; height: 26px; border-radius: 8px; background: #fff; border: 2px solid var(--red); color: var(--red); font-style: normal; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; margin-left: 14px; }
+  .lyr b { font-size: 14.5px; color: var(--ink); }
+  .lyr span.dsc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .lyr .tag { justify-self: end; }
+  .slide.active .lyr { animation: fxRise .6s cubic-bezier(.2,.7,.2,1) both, lyrLit 8.4s ease-in-out infinite; }
+  .slide.active .lyr .mkr i { animation: mkrLit 8.4s ease-in-out infinite; }
+  @keyframes lyrLit { 0%, 16%, 100% { border-color: var(--line); background: #fff; } 3%, 12% { border-color: var(--red); background: var(--tint); } }
+  @keyframes mkrLit { 0%, 16%, 100% { background: #fff; color: var(--red); } 3%, 12% { background: var(--red); color: #fff; } }
+
+  /* catalogue */
+  .split { display: flex; height: 34px; border-radius: 9px; overflow: hidden; background: var(--panel); }
+  .split .seg { height: 100%; width: 0; transition: width 1.3s cubic-bezier(.2,.8,.2,1); display: flex; align-items: center; padding: 0 12px; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .dt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; background: #fff; }
+  .dt i { width: 34px; height: 34px; border-radius: 9px; background: var(--tint); color: var(--red); font-style: normal; font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .dt b { font-size: 13.5px; color: var(--ink); line-height: 1.25; }
+  .dt.sum { background: var(--ink); border-color: var(--ink); }
+  .dt.sum b { color: #fff; }
+  .dt.sum i { background: var(--red); color: #fff; }
+
+  /* meta-tools */
+  .sqwrap { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); display: flex; flex-direction: column; gap: 12px; }
+  .sqs { display: grid; grid-template-columns: repeat(17, 1fr); gap: 4px; }
+  .sqs i { display: block; aspect-ratio: 1; border-radius: 3px; background: #D9D9DF; animation: sqBlink 4.8s ease-in-out infinite; animation-delay: var(--dl); }
+  .sqs i.tm { background: #C4C4CC; }
+  @keyframes sqBlink { 0%, 100% { background: #D9D9DF; } 8% { background: var(--red); } 18% { background: #D9D9DF; } }
+  .sqlab { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+  .funnelarrow { display: flex; justify-content: center; }
+  .funnelarrow svg { width: 24px; height: 30px; }
+  .funnelarrow line { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 5 5; animation: dash .8s linear infinite; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .meta span { border-radius: 999px; background: #fff; border: 1.5px solid var(--red); color: var(--red); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; text-align: center; padding: 7px 0; }
+  .slide.active .meta span { animation: fxPop .5s cubic-bezier(.2,.8,.25,1) both, metaGlow 6s ease-out infinite; }
+  @keyframes metaGlow { 0%, 20%, 100% { background: #fff; color: var(--red); } 5%, 12% { background: var(--red); color: #fff; } }
+
+  /* governance */
+  .bda { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; margin-top: 16px; align-items: stretch; }
+  .bda .card { padding: 14px 16px; gap: 5px; }
+  .bda .k { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .gchain { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-top: 10px; }
+  .gc { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25; display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 82px; background: #fff; }
+  .gc i { width: 22px; height: 22px; border-radius: 6px; background: var(--panel); color: var(--muted); font-style: normal; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .slide.active .gc { animation: gcLit 6.6s linear infinite; animation-delay: var(--dl); }
+  .slide.active .gc i { animation: gcLitI 6.6s linear infinite; animation-delay: var(--dl); }
+  @keyframes gcLit { 0%, 9%, 100% { border-color: var(--line); background: #fff; } 1%, 7% { border-color: var(--red); background: var(--tint); } }
+  @keyframes gcLitI { 0%, 9%, 100% { background: var(--panel); color: var(--muted); } 1%, 7% { background: var(--red); color: #fff; } }
+  .gc.hold small { font-size: 9.5px; font-weight: 800; color: #8A5A12; background: #FFF6E5; border: 1px solid #F5DDAE; border-radius: 5px; padding: 1px 5px; }
+  .classes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .classes span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 4px 9px; }
+
+  /* mesh */
+  .mesh svg { width: 440px; height: 380px; overflow: visible; }
+  .spoke { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: .5; animation: dash 1s linear infinite; }
+  .mnode { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .mcode { font-family: var(--sans); font-size: 12px; font-weight: 800; fill: var(--ink); }
+  .mstat { font-family: var(--sans); font-size: 9.5px; font-weight: 800; letter-spacing: .06em; opacity: 0; }
+  .slide.active .mstat { animation: fxFade .4s ease-out forwards; animation-delay: var(--dl); }
+
+  /* omni */
+  .omni { display: grid; grid-template-columns: 330px 46px 300px 46px 1fr; margin-top: 20px; align-items: center; }
+  .chgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ch { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #fff; display: flex; align-items: center; gap: 9px; }
+  .ch i { width: 8px; height: 8px; border-radius: 50%; background: #C9C9D0; flex: none; }
+  .ch.ag { border-color: var(--red); }
+  .ch.ag i { background: var(--red); }
+  .slide.active .ch { animation: fxRise .5s ease-out both, chLit 9.6s ease-in-out infinite; animation-delay: var(--dl0), var(--dl); }
+  @keyframes chLit { 0%, 12%, 100% { background: #fff; } 2%, 9% { background: var(--tint); } }
+  .env { border-radius: 14px; background: var(--ink); color: #E4E4EA; padding: 16px 18px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; line-height: 1.75; }
+  .env .h { font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #7fd8ff; margin-bottom: 6px; }
+  .env .k { color: #9AB8FF; }
+  .env .w { color: #F5C26B; font-weight: 700; }
+  .outc { display: flex; flex-direction: column; gap: 12px; }
+
+  /* slices */
+  .strack { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 16px; }
+  .strack::before { content: ""; position: absolute; left: 7%; right: 7%; top: 15px; height: 4px; background: var(--line); border-radius: 2px; }
+  .strack .prog { position: absolute; left: 7%; top: 15px; height: 4px; width: 0; background: linear-gradient(90deg, var(--live), var(--red)); border-radius: 2px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .sl { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .sl .dt2 { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #C9C9D0; color: var(--muted); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .sl.done .dt2 { background: var(--live); border-color: var(--live); color: #fff; }
+  .sl.next .dt2 { border-color: var(--red); color: var(--red); }
+  .sl.next .dt2::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--red); animation: fxHalo 2.2s ease-out infinite; }
+  .sl b { font-size: 12px; color: var(--ink); line-height: 1.25; max-width: 140px; }
+  .sl small { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sl.done small { color: var(--live); } .sl.next small { color: var(--red); }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .scol { display: flex; flex-direction: column; gap: 10px; }
+  .scard { border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; display: flex; flex-direction: column; gap: 4px; }
+  .scard .top { display: flex; align-items: center; gap: 10px; }
+  .scard .top b { font-size: 14px; color: var(--ink); }
+  .scard p { margin: 0; font-size: 12.3px; line-height: 1.45; color: var(--muted); }
+  .scard.done { border-left: 4px solid var(--live); }
+  .scard.next { border-left: 4px solid var(--red); background: var(--tint); }
+  .minis { display: flex; gap: 18px; margin-top: 6px; }
+  .minis div { font-size: 11px; color: var(--muted); }
+  .minis b { display: block; font-size: 20px; color: var(--live); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .srow { display: grid; grid-template-columns: 26px 1fr; gap: 10px; border-bottom: 1px solid var(--line); padding: 7px 0; }
+  .srow:last-child { border-bottom: 0; }
+  .srow i { font-style: normal; font-weight: 800; color: var(--muted); font-size: 16px; }
+  .srow b { font-size: 13px; color: var(--ink); }
+  .srow p { margin: 2px 0 0; font-size: 11.8px; line-height: 1.4; color: var(--muted); }
+
+  /* risks */
+  .slide.active table.lit tr td { animation: fxFade .5s ease-out both; }
+  .slide.active table.lit tr:nth-child(n+2) td { animation: fxFade .5s ease-out both, rowLit 13s ease-in-out infinite both; animation-delay: 0s, var(--rl); }
+  @keyframes rowLit { 0% { background: transparent; } 3%, 8% { background: var(--tint); } 14%, 100% { background: transparent; } }
+  .tbl.rk td { padding: 4px 12px; font-size: 12.3px; line-height: 1.35; }
+  .tbl.rk .tag { padding: 2px 7px; font-size: 10.5px; }
+  .tbl.rk td:first-child { white-space: normal; font-weight: 700; }
+
+  /* closing */
+  .close3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; max-width: 1000px; }
+  .close3 div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 14px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5; color: #E4E4EA; }
+  .close3 b { display: block; color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .close3 .dn b { color: #7FD8A4; } .close3 .nx b { color: #7fd8ff; } .close3 .od b { color: #F5C26B; }
+
+  [data-ci] { transition: border-color .35s, background .35s, box-shadow .35s, color .35s; }
+  [data-ci].lit { border-color: var(--red) !important; background: var(--tint) !important; box-shadow: 0 0 0 4px rgba(0,136,204,.10); }
+  .hero-rings-only .mark-logo img { width: 46%; }
+
+  .svgw { width: 100%; display: block; overflow: visible; }
+  .lab2 { font-family: var(--sans); font-size: 11.5px; fill: var(--muted); font-weight: 600; }
+  .lab3 { font-family: var(--sans); font-size: 10.5px; font-weight: 800; letter-spacing: .1em; fill: var(--muted); }
+  .chipr { fill: #fff; stroke: var(--line); stroke-width: 1.4; }
+  .chipr.c { fill: #e8f4fb; stroke: #FFD5D5; }
+  .chipr.t { fill: #F2F4F7; stroke: #D5DCE5; }
+  .chipt { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: var(--ink-2); }
+  .flowl { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: .6; animation: dash 1s linear infinite; }
+  .flowl.k { stroke: var(--ink); opacity: .35; }
+  .bigt { font-family: var(--sans); font-size: 15px; font-weight: 800; fill: #fff; }
+  .smt { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .08em; fill: #FFD5D5; }
+  .tbl.cmp td { padding: 9px 12px; font-size: 13.5px; }
+  .disc { display: flex; align-items: center; gap: 0; }
+  .disc .step { flex: 1; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; }
+  .disc .step b { display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink); }
+  .disc .step span { font-size: 11.5px; color: var(--muted); }
+  .disc .arrow { width: 40px; flex: none; }
+  .cat3 { display: flex; flex-direction: column; gap: 10px; }
+  .catb { border-radius: 14px; padding: 13px 16px; border: 1.5px solid var(--line); background: #fff; display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: center; }
+  .catb i { width: 42px; height: 42px; border-radius: 11px; font-style: normal; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .catb b { font-size: 15px; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+  .catb span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .catb.cam i { background: var(--tint); color: var(--red); }
+  .catb.tmf i { background: #EEF1F5; color: var(--aws); }
+  .catb.agt { background: var(--ink); border-color: var(--ink); }
+  .catb.agt i { background: var(--red); color: #fff; }
+  .catb.agt b { color: #fff; } .catb.agt span { color: #C9C9D2; }
+  .catb.agt { animation: none; }
+  .slide.active .catb.agt { animation: agtGlow 3s ease-out infinite; }
+  @keyframes agtGlow { 0% { box-shadow: 0 0 0 0 rgba(0,136,204,.5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(0,136,204,0); } }
+  .env2 { position: relative; border: 2px dashed var(--red); border-radius: 18px; padding: 30px 16px 16px; }
+  .env2 .el { position: absolute; top: -11px; left: 16px; background: #fff; padding: 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--red); }
+  .env2 .gov { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .allow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .allow span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; border-radius: 6px; padding: 3px 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); }
+  .allow span.no { text-decoration: line-through; color: #A0A0A8; border-style: dashed; }
+  .anat { display: flex; flex-direction: column; gap: 9px; }
+  .anat .card { padding: 11px 14px; gap: 3px; }
+  .anat .card .t { font-size: 14.5px; }
+  .anat .card .d { font-size: 12.3px; line-height: 1.4; }
+  .code2 { border-radius: 12px; background: #16161A; padding: 16px 18px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.7; color: #E4E4EA; white-space: pre; }
+  .code2 .ln { display: block; opacity: 0; }
+  .slide.active .code2 .ln { animation: fxRise .4s ease-out forwards; animation-delay: var(--dl); }
+  .code2 .k { color: #FF5A5A; } .code2 .c { color: #7A7A84; } .code2 .v { color: #7FD8A4; }
+  .gchk { display: flex; flex-direction: column; gap: 8px; }
+  .gck { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink-2); background: #fff; }
+  .gck i { width: 22px; height: 22px; border-radius: 50%; background: #D9D9DF; position: relative; }
+  .gck i::after { content: ""; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .slide.active .gck i { animation: ckOn2 9s linear infinite; animation-delay: var(--dl); }
+  .slide.active .gck { animation: ckBox2 9s linear infinite; animation-delay: var(--dl); }
+  @keyframes ckOn2 { 0% { background: #D9D9DF; } 2%, 92% { background: var(--live); } 100% { background: #D9D9DF; } }
+  @keyframes ckBox2 { 0% { background: #fff; } 2%, 92% { background: #F3FBF6; border-color: #C5E8D2; } 100% { background: #fff; } }
+  .gres { border-radius: 12px; background: var(--live); color: #fff; padding: 12px 14px; font-weight: 800; font-size: 14px; opacity: 0; display: flex; align-items: center; gap: 10px; }
+  .gres small { font-weight: 600; font-size: 11.5px; opacity: .9; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .slide.active .gres { animation: gresOn 9s linear infinite; animation-delay: var(--dl); }
+  @keyframes gresOn { 0% { opacity: 0; transform: translateY(6px); } 3%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .chgrid7 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .ch7 { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; display: flex; align-items: center; gap: 8px; }
+  .ch7 i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
+  .ch7.full { grid-column: 1 / -1; }
+  .omni2 { display: grid; grid-template-columns: 300px 40px 230px 40px 1fr; align-items: center; margin-top: 16px; }
+  .intent { border-radius: 14px; background: var(--ink); color: #fff; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .intent small { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: #7fd8ff; }
+  .intent .say { background: var(--red); border-radius: 12px 12px 3px 12px; padding: 8px 11px; font-size: 13.5px; font-weight: 700; align-self: flex-end; }
+  .intent .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: #C9C9D2; line-height: 1.6; }
+  .behind { display: flex; flex-direction: column; gap: 6px; }
+  .behind .bh { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .behind span { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; color: var(--ink-2); background: #fff; display: flex; justify-content: space-between; }
+  .behind span em { font-style: normal; color: var(--live); font-weight: 800; opacity: 0; }
+  .slide.active .behind span em { animation: emOn 8s linear infinite; animation-delay: var(--dl); }
+  @keyframes emOn { 0% { opacity: 0; } 2%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  .outc2 { border-radius: 14px; border: 2px solid var(--live); background: #F3FBF6; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .outc2 small { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--live); }
+  .outc2 b { font-size: 20px; color: var(--ink); }
+  .outc2 span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .slide.active .outc2 { animation: fxPop .6s both, okGlow 8s ease-out infinite; animation-delay: .4s, 5.6s; }
+  @keyframes okGlow { 0% { box-shadow: 0 0 0 0 rgba(18,137,74,.45); } 8%, 100% { box-shadow: 0 0 0 14px rgba(18,137,74,0); } }
+  .gate { border-radius: 16px; background: var(--ink); color: #fff; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .gate small { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #7fd8ff; }
+  .gate .in { border: 1px dashed rgba(255,255,255,.3); border-radius: 10px; padding: 9px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #E4E4EA; }
+  .gate .fw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gate .fw span { border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 7px 9px; font-size: 12px; color: #C9C9D2; }
+  .gate .fw span.lit { background: rgba(0,136,204,.28) !important; border-color: #FF5A5A !important; color: #fff; box-shadow: none; }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .verdict span { border-radius: 10px; padding: 10px 0; text-align: center; font-weight: 800; letter-spacing: .1em; font-size: 14px; border: 2px solid rgba(255,255,255,.2); color: #7A7A84; }
+  .verdict span.ship.lit { background: var(--live) !important; border-color: var(--live) !important; color: #fff; box-shadow: none; }
+  .verdict span.hold.lit { background: #F5A623 !important; border-color: #F5A623 !important; color: #16161A; box-shadow: none; }
+  .vrows { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
+  .vrow { display: grid; grid-template-columns: 44px 260px 1fr 190px 110px; gap: 14px; align-items: center; border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 16px; background: #fff; }
+  .vrow .n { width: 44px; height: 44px; border-radius: 12px; background: var(--panel); font-weight: 800; font-size: 17px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .vrow b { font-size: 15.5px; color: var(--ink); }
+  .vrow b em { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); display: block; }
+  .vrow .p { font-size: 13px; color: var(--muted); }
+  .vrow .ns { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; justify-self: start; }
+  .vrow .tag { justify-self: end; }
+  .vrow.flag { border-color: var(--red); }
+  .vrow.flag .n { background: var(--red); color: #fff; position: relative; }
+  .vrow.flag .n::after { content: ""; position: absolute; inset: -3px; border-radius: 14px; border: 3px solid var(--red); animation: fxHalo 2.4s ease-out infinite; }
+  .vrow.built .n { background: var(--live); color: #fff; }
+  .ekyc { display: grid; grid-template-columns: 450px 1fr; gap: 24px; margin-top: 14px; align-items: center; }
+  .ekyc .cards4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ekyc .card { padding: 11px 13px; gap: 3px; }
+  .ekyc .card .t { font-size: 14px; }
+  .ekyc .card .d { font-size: 11.8px; line-height: 1.4; }
+  .cascade { display: flex; align-items: center; gap: 10px; margin-top: 26px; }
+  .cascade span { border-radius: 999px; padding: 10px 18px; font-size: 16px; font-weight: 800; border: 1.5px solid rgba(255,255,255,.25); color: #C9C9D2; }
+  .cascade span.lit { background: var(--red) !important; border-color: var(--red) !important; color: #fff; box-shadow: 0 0 0 6px rgba(0,136,204,.2); }
+  .cascade .arrow svg { width: 34px; }
+  .cap4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; max-width: 1000px; }
+  .cap4 div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 14px; padding: 13px 16px; font-size: 13.5px; line-height: 1.5; color: #E4E4EA; }
+  .cap4 b { display: block; color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; color: #7fd8ff; }
+
+  .omni3 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .omni3 .lbl { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-right: 4px; }
+  .omni3 span:not(.lbl) { border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); background: #fff; }
+  .omni3 span.on { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .obpair { display: grid; grid-template-columns: 176px 1fr; gap: 14px; width: 500px; align-items: start; }
+  .obpair .phone { height: 312px; }
+  .obpair .console { width: 100%; }
+  .obpair .cl { font-size: 11px; }
+  .apv2 { border: 1.5px solid var(--red); border-radius: 10px; padding: 8px; font-size: 9.5px; line-height: 1.35; }
+  .apv2 b { display: block; font-size: 11px; margin-bottom: 4px; }
+  .apv2 .cks { display: flex; flex-direction: column; gap: 4px; margin-top: 7px; }
+  .apv2 .cks span { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+  .apv2 .cks span::before { content: "✓"; width: 13px; height: 13px; border-radius: 3px; background: var(--live); color: #fff; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+  .apv2 .bt { display: flex; gap: 5px; margin-top: 8px; }
+  .apv2 .bt span { flex: 1; text-align: center; border-radius: 999px; padding: 5px 0; font-size: 9.5px; font-weight: 800; border: 1px solid var(--line); color: var(--muted); }
+  .apv2 .bt span.ok { background: var(--live); border-color: var(--live); color: #fff; }
+  .scr.show .apv2 .bt span.ok { animation: okPress2 1.6s ease-out 1s infinite; }
+  @keyframes okPress2 { 0% { box-shadow: 0 0 0 0 rgba(18,137,74,.6); } 100% { box-shadow: 0 0 0 8px rgba(18,137,74,0); } }
+  .cam { height: 150px; border-radius: 10px; background: #1D242D; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .idc { position: relative; width: 120px; height: 76px; border-radius: 7px; background: linear-gradient(135deg, #EDEFF3, #CFD6DF); border: 2px solid #fff; }
+  .idc .ph { position: absolute; left: 8px; top: 9px; width: 26px; height: 32px; border-radius: 4px; background: #9AA6B4; }
+  .idc .l1, .idc .l2 { position: absolute; left: 42px; height: 5px; border-radius: 3px; background: #9AA6B4; }
+  .idc .l1 { top: 12px; width: 60px; } .idc .l2 { top: 24px; width: 44px; }
+  .idc .mrz { position: absolute; left: 8px; right: 8px; bottom: 9px; height: 12px; border-radius: 2px; background: repeating-linear-gradient(90deg, #6A7684 0 3px, transparent 3px 5px); }
+  .idc .scan { position: absolute; left: -6px; right: -6px; height: 2px; background: var(--red); box-shadow: 0 0 8px var(--red); top: 0; }
+  .scr.show .idc .scan { animation: scanY 1.4s ease-in-out infinite alternate; }
+  @keyframes scanY { from { top: 2px; } to { top: 70px; } }
+  .face svg { width: 90px; height: 108px; }
+  .face .oval { fill: none; stroke: #4A5562; stroke-width: 3; }
+  .face .prog { fill: none; stroke: var(--live); stroke-width: 4; stroke-dasharray: 280; stroke-dashoffset: 280; }
+  .scr.show .face .prog { animation: ringFill 2.2s ease-out forwards; }
+  @keyframes ringFill { to { stroke-dashoffset: 0; } }
+  .hint { font-size: 10.5px; font-weight: 700; text-align: center; margin-top: 8px; color: var(--ink); }
+  .okl { font-size: 10px; font-weight: 800; text-align: center; color: var(--live); margin-top: 4px; opacity: 0; }
+  .scr.show .okl { animation: fxFade .3s ease-out 2.2s forwards; }
+  .tl2 { display: flex; flex-direction: column; gap: 6px; }
+  .tl2 span { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .tl2 span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #D9D9DF; flex: none; }
+  .scr.show .tl2 span { animation: tlOk .3s ease-out forwards; }
+  .scr.show .tl2 span::before { animation: tlDot .3s ease-out forwards; }
+  .scr.show .tl2 span:nth-child(1), .scr.show .tl2 span:nth-child(1)::before { animation-delay: .6s; }
+  .scr.show .tl2 span:nth-child(2), .scr.show .tl2 span:nth-child(2)::before { animation-delay: 1.2s; }
+  .scr.show .tl2 span:nth-child(3), .scr.show .tl2 span:nth-child(3)::before { animation-delay: 1.8s; }
+  .scr.show .tl2 span:nth-child(4), .scr.show .tl2 span:nth-child(4)::before { animation-delay: 2.4s; }
+  @keyframes tlOk { to { color: var(--ink); border-color: #C5E8D2; background: #F3FBF6; } }
+  @keyframes tlDot { to { background: var(--live); } }
+  .fl { margin-bottom: 7px; }
+  .fl label { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .fl div { border: 1px solid #D5D5DC; border-radius: 6px; padding: 5px 7px; font-size: 10px; font-weight: 700; }
+  .fl .chips2 { border: 0; padding: 0; display: flex; gap: 5px; }
+  .fl .chips2 span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 9.5px; }
+  .fl .chips2 span.sel { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .graph { display: flex; align-items: center; gap: 8px; margin-top: 14px; white-space: normal; }
+  .gn { border: 1.5px solid #3A3A44; border-radius: 9px; padding: 8px 10px; font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: #C9C9D2; opacity: .35; }
+  .gn b { display: block; color: #fff; font-size: 12.5px; }
+  .ge { font-family: var(--sans); font-size: 14px; font-weight: 800; color: #F5C26B; opacity: .35; }
+  .scr.show .gn, .scr.show .ge { animation: gnOn .4s ease-out forwards; }
+  @keyframes gnOn { to { opacity: 1; } }
+  .scr.show .gn.n1 { animation-delay: .3s; } .scr.show .ge.e1 { animation-delay: .9s; } .scr.show .gn.n2 { animation-delay: 1.4s; } .scr.show .ge.e2 { animation-delay: 2s; } .scr.show .gn.n3 { animation-delay: 2.5s; }
+  .scr.show .gn { border-color: #12894A; }
+
+
+  /* ---- base skin ---- */
+  
+  
+  
+  :root { --red: #0088cc; --red-dark: #6244d6; --ink: #000; --ink-2: #34342b; --muted: #545759; --line: #d9d9d9; --panel: #f0f0f0; --tint: #e8f4fb; --live: #25282b; --cf: #000; --backdrop: #25282b;
+    --sans: Arial, sans-serif; --sm: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="1001 22.6 164.4 216.5"><path fill="%23000" d="M1084.78 234.938C1045.84 235.067 1005.33 201.831 1005.15 148.463 1005.03 113.17 1024.07 79.1977 1048.41 59.0427 1072.15 39.3847 1104.67 26.7697 1134.17 26.6707 1137.97 26.6587 1141.94 26.9757 1144.37 27.7977 1118.58 33.1457 1098.05 57.1477 1098.14 84.3787 1098.15 85.2787 1098.23 86.2407 1098.32 86.6887 1141.47 97.1997 1161.06 123.24 1161.18 159.271 1161.3 195.301 1132.86 234.778 1084.78 234.938"/></svg>'); }
+  html, body { font-family: var(--sans); }
+  #stage, .card, .layer-card, .callout, .lnode, .console, .chip, .tag, .num, .rule, .ctrl button, .split, .mk, .zr, .fill { border-radius: 0 !important; }
+  #stage { box-shadow: none; }
+  h1.title { font-weight: 300; letter-spacing: -0.01em; line-height: 1.05; font-size: 58px; }
+  h1.title b { font-weight: 700; }
+  h2.head { font-weight: 400; font-size: 33px; letter-spacing: -0.005em; line-height: 1.12; }
+  h2.head b { font-weight: 700; color: var(--red); }
+  .num, .kpi, .card .t, .layer-card .t, .lnode .t, .jcap h3 { font-weight: 700; }
+  .crumbk, .jcap .stepk, .layer-card .k { letter-spacing: .02em; font-weight: 700; }
+  .hero { background: #0088cc; }
+  .brand-lockup span { color: #fff; letter-spacing: .02em; font-size: 12px; }
+  .badge { right: 60px; top: 34px; }
+  .badge img { border-radius: 50%; }
+  .slide-foot { color: var(--muted); letter-spacing: .02em; text-transform: none; font-size: 10.5px; }
+  .tbl th { background: var(--panel); color: var(--ink); letter-spacing: .02em; }
+  .tbl tr:nth-child(even) td { background: #fff; }
+  .tbl td:first-child { font-weight: 700; }
+  .tag { letter-spacing: .02em; border-color: var(--red); background: #fff; }
+  .tag.ok { color: #fff; background: var(--live); border-color: var(--live); }
+  .chip { font-weight: 400; background: #fff; }
+  .callout { border-left-width: 4px; }
+  .lnode.on, .console { box-shadow: none; }
+  .lnode.k-cf { border-style: solid; border-color: var(--ink); }
+  .console { background: #25282b; }
+  .cbar { background: #1b1d1f; }
+  .cbar .zr { color: #fff; background: transparent; border-color: #8a8d90; font-weight: 700; }
+  .cl .c-out { color: #00b0ca; }
+  .cl .c-in { color: #7fd8ff; }
+  .ctrl button { font-weight: 700; }
+  .steps button[aria-current="step"] { font-weight: 700; }
+  .xlens { position: absolute; right: -130px; top: -70px; width: 590px; aspect-ratio: 164.4 / 216.5; background: linear-gradient(60deg, #6244d6 20%, #0088cc 100%); -webkit-mask: var(--sm) center / 100% 100% no-repeat; mask: var(--sm) center / 100% 100% no-repeat; transform-origin: 55% 60%; animation: xGrow 10s ease-in-out infinite; }
+  @keyframes xGrow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .xsm { display: inline-block; width: 24px; aspect-ratio: 164.4 / 216.5; background: #fff; -webkit-mask: var(--sm) center / 100% 100% no-repeat; mask: var(--sm) center / 100% 100% no-repeat; }
+  .xg2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .xg4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .xg5 { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .xt { border: 1px solid var(--line); padding: 12px 16px; background: #fff; transition: border-color .3s, background .3s; }
+  .xt b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .xt span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
+  .xt.lit { border-color: var(--red); background: var(--tint); }
+  .xt.xa { padding: 8px 14px; }
+  .xt.xa b { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+  .xt.xa span { margin-top: 1px; font-size: 12px; }
+  .xredp { background: linear-gradient(60deg, #6244d6 20%, #0088cc 100%); color: #fff; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .xredp .st { font-size: 28px; line-height: 1.15; font-weight: 700; }
+  .xredp p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+  .xl { display: grid; grid-template-columns: 34px 220px 1fr; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 8px 14px; background: #fff; }
+  .slide.active .xl { animation: fxRise .6s cubic-bezier(.2,.7,.2,1) both, xlLit 9s ease-in-out infinite; animation-delay: var(--d0), var(--dl); }
+  @keyframes xlLit { 0%, 15%, 100% { border-color: var(--line); background: #fff; } 3%, 12% { border-color: var(--red); background: var(--tint); } }
+  .xl i { font-style: normal; width: 32px; height: 32px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .xl b { font-size: 15px; font-weight: 700; display: block; line-height: 1.2; }
+  .xl small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; margin-top: 2px; }
+  .xl p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+  .xl p b { display: inline; font-size: inherit; color: var(--red); }
+  .xsim { display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; margin-top: 20px; align-items: start; }
+  .xgrid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; padding: 16px; background: var(--panel); }
+  .xgrid i { display: block; aspect-ratio: 1; background: #9a9a9a; transition: background .25s, opacity .45s, transform .25s; }
+  .xgrid i.k { background: var(--red); transform: scale(1.2); }
+  .xgrid i.x { opacity: .13; }
+  .xstat { border: 1px solid var(--line); padding: 10px 16px; }
+  .xstat b { font-size: 34px; font-weight: 700; display: block; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .xstat span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; font-weight: 700; }
+  .xstat.kp { border-color: var(--red); } .xstat.kp b { color: var(--red); }
+  .onl { font-size: 14.5px; font-weight: 700; fill: #000; font-family: var(--sans); }
+  .ohub { font-size: 23px; font-weight: 700; fill: #fff; font-family: var(--sans); }
+  .ohs { font-size: 13px; fill: #fff; font-family: var(--sans); }
+  .xcol { border-top: 4px solid var(--line); padding-top: 12px; }
+  .xcol.p1 { border-color: var(--red); } .xcol.p2 { border-color: #000; } .xcol.p3 { border-color: var(--muted); }
+  .xcol h4 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; }
+  .xcol.p1 h4 { color: var(--red); }
+  .xcol ul { margin: 0; padding-left: 17px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .xcol li { margin-bottom: 7px; }
+  .xtrack { position: relative; height: 4px; background: var(--line); margin-top: 26px; flex: none; }
+  .xtrack .prog { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--red); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .xph { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .xph > div { border: 1px solid var(--line); border-top: 0; padding: 16px 18px; display: flex; flex-direction: column; }
+  .xph > div.now { background: var(--red); border-color: var(--red); color: #fff; }
+  .xph h4 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .xph .when { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 4px 0 12px; color: var(--muted); }
+  .xph .now .when { color: #fff; }
+  .xph ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .xph li { margin-bottom: 5px; }
+  .xph .now ul { color: #fff; }
+  .xph .xgate { margin-top: auto; border-top: 1px solid currentColor; padding-top: 10px; font-size: 12.5px; line-height: 1.4; }
+  .xph .xgate b { text-transform: uppercase; font-size: 11px; letter-spacing: .02em; margin-right: 4px; }
+  .xn { border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #fff; min-height: 230px; }
+  .xn i { font-style: normal; font-size: 44px; font-weight: 700; color: var(--red); line-height: 1; }
+  .xn b { font-size: 15.5px; line-height: 1.25; font-weight: 700; }
+  .xn span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .xbig .layer-card { padding: 26px 26px; gap: 14px; }
+  .xbig .layer-card .t { font-size: 25px; }
+  .xbig .layer-card ul { font-size: 15.5px; line-height: 1.75; }
+  .xbig .kpi { font-size: 62px; }
+  .xbig .kpi-l { font-size: 14px; margin-top: 6px; }
+  .xbig .card { padding: 24px 26px; gap: 10px; }
+  .xbig .card .t { font-size: 20px; }
+  .xbig .card .d { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .xbig .xt { padding: 20px 22px; }
+  .xbig .xt b { font-size: 18px; }
+  .xbig .xt span { font-size: 14.5px; margin-top: 5px; }
+  .xbig .xt.xa { padding: 10px 16px; } .xbig .xt.xa b { font-size: 14px; } .xbig .xt.xa span { font-size: 12.5px; margin-top: 1px; }
+  .xbig .xredp { justify-content: center; } .xbig .xredp p { font-size: 16px; }
+  .xbig .xl { padding: 13px 16px; grid-template-columns: 34px 230px 1fr; }
+  .xbig .xl b { font-size: 16.5px; } .xbig .xl p { font-size: 13.5px; }
+  .xmid .xt { padding: 15px 18px; } .xmid .xt b { font-size: 16px; } .xmid .xt span { font-size: 13.5px; }
+  .xmid .xredp { justify-content: center; }
+  .xbig .xcol h4 { font-size: 18px; margin-bottom: 16px; }
+  .xbig .xcol ul { font-size: 15px; } .xbig .xcol li { margin-bottom: 13px; }
+  .xph.xbig > div { padding: 22px 22px; min-height: 330px; }
+  .xph.xbig h4 { font-size: 19px; } .xph.xbig ul { font-size: 14.5px; line-height: 1.5; } .xph.xbig li { margin-bottom: 9px; } .xph.xbig .xgate { font-size: 13.5px; }
+  .xbig .xn { padding: 22px 20px; min-height: 310px; gap: 12px; }
+  .xbig .xn i { font-size: 60px; } .xbig .xn b { font-size: 18.5px; } .xbig .xn span { font-size: 14.5px; line-height: 1.5; }
+  .xbig .tbl td { padding: 12px 12px; font-size: 14px; }
+  .xt em { font-style: normal; display: block; margin-top: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--red); }
+  .xsq { display: flex; flex-direction: column; gap: 8px; }
+  .xsq h4 { margin: 0; font-size: 18px; font-weight: 700; border-top: 4px solid var(--red); padding-top: 10px; }
+  .xsq small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; margin: -4px 0 4px; font-weight: 700; }
+  .xsq .xt { padding: 11px 14px; }
+  .xsq .xt b { font-size: 15px; } .xsq .xt span { font-size: 12.5px; }
+  .xd5 .card { padding: 18px 20px; } .xd5 .card .t { font-size: 17.5px; } .xd5 .card .d { font-size: 14px; }
+  .x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .x3 > div { font-size: 14.5px; line-height: 1.5; color: #fff; border-top: 2px solid #fff; padding-top: 12px; }
+  .x3 b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; }
+
+</style>
+<div id="stage-wrap"><div id="stage">
+<section class="slide active hero"><div class="oa-radar" aria-hidden="true"><s></s><i></i><i></i><i></i><b></b></div>
+  <div class="xlens" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="brand-lockup rise d1"><i class="xsm" aria-hidden="true"></i><span>Cyber Threat Hunter · Independent cyber resilience programme</span></div>
+    <h1 class="title rise d2" style="margin-top:24px;max-width:760px;">Seeing the <b>breach</b> before it becomes the <b>attack</b></h1>
+    <div class="rule rise d3" style="margin-top:26px;background:#fff;"></div>
+    <p class="lead rise d4" style="margin-top:22px;color:#fff;max-width:650px;font-size:19px;line-height:1.45;">A standalone threat exposure platform. Built by us, fed by our own collection, and open to any system through one published API.</p>
+    <div style="flex-grow:1;"></div>
+    <div style="display:flex;gap:52px;align-items:flex-end;">
+      <div class="rise d5"><div class="kpi count" data-n="1" data-d="0" style="color:#fff;">0</div><div class="kpi-l" style="color:#fff;">country, every sector</div></div>
+      <div class="rise d6"><div class="kpi count" data-n="9" data-d="0" style="color:#fff;">0</div><div class="kpi-l" style="color:#fff;">autonomous agents</div></div>
+      <div class="rise d7"><div class="kpi count" data-n="1" data-d="0" style="color:#fff;">0</div><div class="kpi-l" style="color:#fff;">API for every consumer</div></div>
+      <div class="rise d8"><div class="kpi" style="color:#fff;">0</div><div class="kpi-l" style="color:#fff;">outside records kept</div></div>
+    </div>
+    <p class="rise d9" style="margin:22px 0 0;font-size:12px;color:#fff;">Cyber Threat Hunter &nbsp;|&nbsp; foundation plan v0.6 &nbsp;|&nbsp; internal | confidential &nbsp;|&nbsp; <b>Cyber Threat Hunter</b></p>
+  </div>
+</section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">The idea</div><div class="hrow rise d1"><span class="num">1</span><h2 class="head">Collect it ourselves. Keep only <b>ours</b>. Open it to all.</h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><p class="lead rise d3" style="margin-top:18px;font-size:18px;">Attackers publish stolen credentials every day. The platform reads what is published, keeps only what belongs to registered members, and lets any system act on it.</p><div class="layers xbig" style="min-height:300px;"><div class="layer-card rise d3"><div class="k">1 · Collect</div><div class="t">Read what attackers publish</div><ul><li>Ransomware leak sites</li><li>Public Telegram channels</li><li>Paste sites and published dumps</li><li>Certificate logs for lookalike domains</li></ul><div class="foot"><span class="tag">Own collection only</span></div></div><div class="arrow rise d4"><svg viewBox="0 0 40 20"><line x1="2" y1="10" x2="34" y2="10"></line><path d="M32,4 L40,10 L32,16 z" fill="#0088cc"></path></svg></div><div class="layer-card rise d4"><div class="k">2 · Filter</div><div class="t">Keep only what is ours</div><ul><li>Member domains</li><li>Our people</li><li>Our subscribers</li><li>Our brands and critical suppliers</li></ul><div class="foot"><span class="tag">Match and discard</span></div></div><div class="arrow rise d5"><svg viewBox="0 0 40 20"><line x1="2" y1="10" x2="34" y2="10"></line><path d="M32,4 L40,10 L32,16 z" fill="#0088cc"></path></svg></div><div class="layer-card rise d5"><div class="k">3 · Open</div><div class="t">One API for every consumer</div><ul><li>Partner API gateways and omnichannel apps</li><li>SIEM, SOAR and identity providers</li><li>Fraud engines and partner platforms</li><li>AI agents and our own console</li></ul><div class="foot"><span class="tag">Standalone and agnostic</span></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">The software is the easy half. <b>The data is the product</b>, and we keep only the part that is ours to protect.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">The benchmark</div><div class="hrow rise d1"><span class="num">2</span><h2 class="head">Breachsense shows what <b>good</b> looks like</h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xbig" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;margin-top:34px;"><div class="xg2 rise d3" style="gap:40px 28px;align-content:start;"><div><div class="kpi count" data-n="43.9" data-d="1" data-s="bn">0</div><div class="kpi-l">leaked credentials they say they index</div></div><div><div class="kpi"><span class="count" data-n="100" data-d="0">0</span>+</div><div class="kpi-l">ransomware groups tracked</div></div><div><div class="kpi count" data-n="11" data-d="0">0</div><div class="kpi-l">documented API endpoints</div></div><div><div class="kpi count" data-n="2018" data-d="0">0</div><div class="kpi-l">year founded: eight years of collecting</div></div><p class="body" style="grid-column:1/3;font-size:12.5px;">Figures from Breachsense public pages and its CB Insights profile.</p></div><div style="display:flex;flex-direction:column;gap:14px;"><div class="card accent ctx"><div class="t">What we take from them</div><div class="d">API first, with provenance on every record. Alerts by webhook into the tools teams already use. No buying stolen data. Blind spots published openly.</div></div><div class="card accent ctx c2"><div class="t">Where we go our own way</div><div class="d">Our own collection, with no licensed data. Member data only, everything else discarded. Subscribers in scope, not just corporate domains. A platform any system can plug into.</div></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Breachsense is the <b>benchmark</b>, not a supplier. We build our own platform end to end.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Direction</div><div class="hrow rise d1"><span class="num">3</span><h2 class="head">Five decisions, made on <b>15 November</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xg2 xbig xd5" style="margin-top:28px;gap:14px;grid-template-columns:repeat(3,1fr);"><div class="card accent ctx "><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Our own platform</div><span class="tag ok">Closed</span></div><div class="d">Built end to end by the programme team. Breachsense stays a reference point for capability, nothing more.</div></div><div class="card accent ctx c2"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Standalone and agnostic</div><span class="tag ok">Closed</span></div><div class="d">No dependency on a partner API gateway or any other system. Anything can plug in through one documented API.</div></div><div class="card accent ctx c3"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Own collection only, to start</div><span class="tag ok">Closed</span></div><div class="d">No licensed breach data. A licensed backfill is parked, because it would bring other people’s data into our hands.</div></div><div class="card accent ctx c4"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Member data only</div><span class="tag ok">Closed</span></div><div class="d">We do not take ownership of data about people and organisations outside registered members. Match, keep ours, discard the rest.</div></div><div class="card accent ctx "><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Agents on the governed runtime</div><span class="tag ok">Closed</span></div><div class="d">Nine autonomous agents run on the runtime we already have. No new agent plumbing inside the platform.</div></div></div><div class="rise d6" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center;"><span class="body" style="font-weight:700;color:#000;">Still open</span><span class="chip">Hosting for the corpus</span><span class="chip">Plaintext secrets</span><span class="chip">Subscriber matching design</span></div><div style="flex-grow:1;"></div><div class="callout rise d7"><b>The trade-off we accept.</b> The index starts empty and builds forward, and what we discard is gone. In return: a far smaller corpus, a less attractive target, and a stronger privacy position.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Scope</div><div class="hrow rise d1"><span class="num">4</span><h2 class="head">Who the platform <b>protects</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xbig" style="display:grid;grid-template-columns:320px 1fr;gap:36px;margin-top:30px;align-items:stretch;"><div class="xredp rise d3"><div class="kpi" style="color:#fff;font-size:56px;">Millions</div><p>of customers across member organisations, alongside every member domain, employee and brand.</p><p style="font-size:12.5px;">Subscriber matching is subject to Privacy Office design.</p></div><div class="xg2 rise d4" data-cycle="1700" style="gap:14px;"><div class="xt" data-ci><b>Member domains</b><span>Corporate and brand domains of every member.</span></div><div class="xt" data-ci><b>Our people</b><span>Employee and contractor accounts on those domains.</span></div><div class="xt" data-ci><b>Our subscribers</b><span>Matched on mobile number and registered email, as keyed hashes.</span></div><div class="xt" data-ci><b>Our brands</b><span>Mentions on leak sites and channels, plus lookalike domains.</span></div><div class="xt" data-ci style="grid-column:1/3;"><b>Critical suppliers</b><span>The leak-site post naming a supplier. A company-level signal, not the stolen files.</span></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Everything outside this list is <b>discarded, not stored</b>. A breach dump contains everyone. We keep only what is ours to protect.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide" data-sim="scope"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Scenario · the scope filter</div><div class="hrow rise d1"><span class="num">5</span><h2 class="head">Match and <b>discard</b>, live</h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xsim rise d3"><div><div class="xgrid" data-grid aria-hidden="true"></div><div class="devcap" style="margin-top:8px;">One published dump of 1,000,000 records. Each square is 5,000 records. Illustrative figures.</div></div><div style="display:flex;flex-direction:column;gap:10px;"><div class="xstat"><span>Scanned</span><b data-sc>0</b></div><div class="xstat kp"><span>Kept in our index</span><b data-kp>0</b></div><div class="xstat"><span>Discarded</span><b data-ds>0</b></div><p class="body" data-cap style="min-height:66px;font-size:14px;color:#34342b;"></p><div class="ctrl"><button type="button" data-replay>Replay</button></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d5">For discarded material we keep only non-personal facts about the source: its <b>name, date, size and record counts</b>.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide" data-journey="emp"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Scenario · our people</div><div class="hrow rise d1"><span class="num">6</span><h2 class="head">An employee password surfaces in a <b>stealer log</b></h2></div><div class="jsub rise d2"><p class="body">Malware on a personal laptop harvests a work login. The log is posted publicly. Follow it from the channel to the reset.</p><div class="ctrl"><button type="button" data-act="prev" aria-label="Previous step">‹ Step</button><button type="button" data-act="play" aria-pressed="true">Pause</button><button type="button" data-act="next" aria-label="Next step">Step ›</button></div></div><div class="lane rise d3" data-lane></div><div class="jbody"><div class="devcol rise d4"><div class="console"><div class="cbar"><div class="bdots"><i></i><i></i><i></i></div><b>pipeline</b><span>stealer log · public channel</span><span class="zr">Illustrative</span></div><div class="cview"><div class="scr" data-s="post"><div class="cl"><span class="ln"><span class="c-in">→ source.new_item</span></span><span class="ln">  source    <span class="c-hi">public Telegram channel</span></span><span class="ln">  kind      stealer log archive</span><span class="ln">  size      1.2 GB</span><span class="ln">  action    read only</span><span class="ln"> </span><span class="ln"><span class="c-dim"># we read what is published. no purchase, no contact</span></span></div></div><div class="scr" data-s="parse"><div class="cl"><span class="ln"><span class="c-hi">quarantine</span>  <span class="c-dim">sandbox · no corporate route</span></span><span class="ln"> </span><span class="ln">unpack    archive.zip           <span class="c-out">✓ isolated</span></span><span class="ln">parse     passwords.txt         <span class="c-out">✓</span></span><span class="ln">parse     cookies               <span class="c-out">✓</span></span><span class="ln">detect    malware family        <span class="c-hi">LummaC2</span></span><span class="ln"> </span><span class="ln">records   41,208 normalised</span></div></div><div class="scr" data-s="scope"><div class="cl"><span class="ln"><span class="c-hi">scope filter</span>  <span class="c-dim">keep ours, discard the rest</span></span><span class="ln"> </span><span class="ln">checked   41,208</span><span class="ln">in scope  <span class="c-out">3</span>   <span class="c-dim">@member domains</span></span><span class="ln">discarded <span class="c-red">41,205</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># kept for the discarded: source, date, counts only</span></span></div></div><div class="scr" data-s="index"><div class="cl"><span class="ln"><span class="c-in">→ index.write</span>  <span class="c-dim">3 records</span></span><span class="ln"> </span><span class="ln">  identifier   t.m****@example.co.za</span><span class="ln">  secret       <span class="c-hi">Su*****23</span>  <span class="c-dim">masked</span></span><span class="ln">  secret_hmac  9f2c…e1  <span class="c-dim">keyed hash</span></span><span class="ln">  source       public channel · 15 Nov</span><span class="ln">  market       ZA</span><span class="ln"> </span><span class="ln"><span class="c-out">✓ provenance on every record</span></span></div></div><div class="scr" data-s="alert"><div class="cl"><span class="ln"><span class="c-hi">matcher</span>  asset example.co.za  <span class="c-out">verified</span></span><span class="ln"> </span><span class="ln"><span class="c-in">→ POST</span> https://soc.example/hooks/breach</span><span class="ln">  type       stealer_credential</span><span class="ln">  severity   <span class="c-red">high</span></span><span class="ln">  signature  <span class="c-out">signed ✓</span></span><span class="ln"> </span><span class="ln"><span class="c-out">← 200 OK</span>  delivered</span></div></div><div class="scr" data-s="reset"><div class="cl"><span class="ln"><span class="c-hi">response</span>  <span class="c-dim">identity provider</span></span><span class="ln"> </span><span class="ln">force reset     <span class="c-out">✓ done</span></span><span class="ln">revoke sessions <span class="c-out">✓ done</span></span><span class="ln">audit entry     <span class="c-out">✓ written</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># reset before the password is ever used</span></span></div></div></div></div><div class="devcap">What the platform does at each step · illustrative values</div></div><div class="jpanel rise d5"><div class="jcap" aria-live="polite"><div class="stepk" data-k></div><h3 data-t></h3><p data-d></p></div><ol class="steps" data-steps></ol><div class="jnote"><span class="ping-dot"></span>Read, filter, alert, reset. No contact with the attacker at any point.</div></div></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide" data-journey="sub"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Scenario · our subscribers</div><div class="hrow rise d1"><span class="num">7</span><h2 class="head">A subscriber is exposed, and we never <b>copy the base</b></h2></div><div class="jsub rise d2"><p class="body">Matching millions of customers without holding their numbers. A suggested design for the Privacy Office to challenge.</p><div class="ctrl"><button type="button" data-act="prev" aria-label="Previous step">‹ Step</button><button type="button" data-act="play" aria-pressed="true">Pause</button><button type="button" data-act="next" aria-label="Next step">Step ›</button></div></div><div class="lane rise d3" data-lane></div><div class="jbody"><div class="devcol rise d4"><div class="console"><div class="cbar"><div class="bdots"><i></i><i></i><i></i></div><b>scope filter</b><span>subscriber matching · keyed hashes</span><span class="zr">Illustrative</span></div><div class="cview"><div class="scr" data-s="hashes"><div class="cl"><span class="ln"><span class="c-in">→ assets.register</span>  <span class="c-dim">market TZ</span></span><span class="ln">  type     subscriber_hash_set</span><span class="ln">  entries  <span class="c-hi">keyed hashes only</span></span><span class="ln">  raw numbers sent   <span class="c-out">none</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># the subscriber base never leaves the market</span></span></div></div><div class="scr" data-s="key"><div class="cl"><span class="ln"><span class="c-hi">vault</span>  <span class="c-dim">hardware-backed</span></span><span class="ln"> </span><span class="ln">key      hmac/subscriber/TZ</span><span class="ln">export   <span class="c-red">✗ not permitted</span></span><span class="ln">use      scope filter only</span><span class="ln"> </span><span class="ln"><span class="c-dim"># same key hashes every incoming identifier</span></span></div></div><div class="scr" data-s="dump"><div class="cl"><span class="ln"><span class="c-hi">scope filter</span>  <span class="c-dim">published dump · retail breach</span></span><span class="ln"> </span><span class="ln">incoming   +255 7** *** 418</span><span class="ln">hmac       4be1…a7</span><span class="ln">lookup     TZ hash set</span><span class="ln">result     <span class="c-out">match</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># no match: the record is discarded</span></span></div></div><div class="scr" data-s="hit"><div class="cl"><span class="ln"><span class="c-in">→ index.write</span></span><span class="ln">  scope        subscriber</span><span class="ln">  market       TZ</span><span class="ln">  subject      <span class="c-hi">4be1…a7</span>  <span class="c-dim">hash only</span></span><span class="ln">  exposure     phone, email, password</span><span class="ln">  source       published dump · 15 Nov</span><span class="ln"> </span><span class="ln"><span class="c-dim"># the platform knows someone is exposed, not who</span></span></div></div><div class="scr" data-s="resolve"><div class="cl"><span class="ln"><span class="c-hi">market systems</span>  <span class="c-dim">inside Tanzania</span></span><span class="ln"> </span><span class="ln"><span class="c-in">← webhook</span> subscriber_exposure</span><span class="ln">  subject   4be1…a7</span><span class="ln">  resolve   <span class="c-out">✓ local lookup</span></span><span class="ln">  identity  stays in market</span><span class="ln"> </span><span class="ln"><span class="c-dim"># only the owning market can turn a hash into a person</span></span></div></div><div class="scr" data-s="warn"><div class="cl"><span class="ln"><span class="c-hi">member channel</span>  <span class="c-dim">app or message</span></span><span class="ln"> </span><span class="ln">"Your details appeared in a</span><span class="ln"> data breach. Change your</span><span class="ln"> password and stay alert</span><span class="ln"> for scams."</span><span class="ln"> </span><span class="ln"><span class="c-out">✓ counts and guidance only</span>  <span class="c-dim">never the leaked data</span></span></div></div></div></div><div class="devcap">Hashes in, hits out · illustrative values</div></div><div class="jpanel rise d5"><div class="jcap" aria-live="polite"><div class="stepk" data-k></div><h3 data-t></h3><p data-d></p></div><ol class="steps" data-steps></ol><div class="jnote"><span class="ping-dot"></span>Few breach services can reach the affected person at all. A telco can.</div></div></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Architecture</div><div class="hrow rise d1"><span class="num">8</span><h2 class="head">Six layers, one pipeline, <b>no dependencies</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xbig" style="display:flex;flex-direction:column;gap:10px;margin-top:24px;"><div class="xl" style="--d0:0.23s;--dl:1.0s;"><i>1</i><div><b>Collection</b><small>Isolated enclave</small></div><p>Source adapters, leak-site crawler over Tor, public Telegram monitor, paste monitor, certificate watcher, source registry.</p></div><div class="xl" style="--d0:0.31s;--dl:2.5s;"><i>2</i><div><b>Quarantine and parsing</b><small>Sandboxed workers</small></div><p>Raw object store, sandboxed unpacking, stealer and combo parsers, secret detector, <b>scope filter: keep ours, discard the rest</b>.</p></div><div class="xl" style="--d0:0.39s;--dl:4.0s;"><i>3</i><div><b>Index</b><small>The corpus</small></div><p>Columnar store for credential lookups, full-text search for leaked documents, field-level encryption, provenance on every record.</p></div><div class="xl" style="--d0:0.47s;--dl:5.5s;"><i>4</i><div><b>Matching and alerting</b><small>The value</small></div><p>Scope registry of domains, people, subscriber hashes and brand terms. Stream matcher, severity scoring, signed delivery.</p></div><div class="xl" style="--d0:0.55s;--dl:7.0s;"><i>5</i><div><b>Integration</b><small>The product surface</small></div><p>REST API on an OpenAPI contract, documentation portal, sandbox, webhooks, event stream, SDKs, MCP server, console.</p></div><div class="xl" style="--d0:0.63s;--dl:8.5s;"><i>6</i><div><b>Governance</b><small>Across everything</small></div><p>Ownership verification, tenant isolation, role-based access, audit log, retention jobs, key management.</p></div></div><div style="flex-grow:1;"></div><div class="callout rise d7">Source → quarantine → parsed record → <b>scope filter</b> → index → match → alert → response. Technology choices are defaults for the architects to challenge.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Integration layer</div><div class="hrow rise d1"><span class="num">9</span><h2 class="head">The API is the <b>product</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><svg viewBox="0 0 1136 290" style="width:1136px;height:290px;overflow:visible;margin-top:30px;" class="rise d3" role="img" aria-label="Eight kinds of consumer connect to the platform through one API"><path d="M230,33 L438,112" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M230,33 L438,112"/></circle><rect x="0" y="10" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="16" y="38" class="onl">Partner API gateways</text><path d="M230,107 L438,137" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M230,107 L438,137"/></circle><rect x="0" y="84" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="16" y="112" class="onl">Omnichannel apps</text><path d="M230,181 L438,163" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M230,181 L438,163"/></circle><rect x="0" y="158" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="16" y="186" class="onl">SIEM and SOAR</text><path d="M230,255 L438,188" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M230,255 L438,188"/></circle><rect x="0" y="232" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="16" y="260" class="onl">Identity providers</text><path d="M906,33 L698,112" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="0.3s" repeatCount="indefinite" path="M906,33 L698,112"/></circle><rect x="906" y="10" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="922" y="38" class="onl">Fraud and risk engines</text><path d="M906,107 L698,137" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="0.9s" repeatCount="indefinite" path="M906,107 L698,137"/></circle><rect x="906" y="84" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="922" y="112" class="onl">Partner platforms</text><path d="M906,181 L698,163" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="1.5s" repeatCount="indefinite" path="M906,181 L698,163"/></circle><rect x="906" y="158" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="922" y="186" class="onl">AI agents</text><path d="M906,255 L698,188" fill="none" stroke="#0088cc" stroke-width="2" stroke-dasharray="7 6" style="animation:dash 1s linear infinite"/><circle r="5" fill="#0088cc"><animateMotion dur="2.4s" begin="2.1s" repeatCount="indefinite" path="M906,255 L698,188"/></circle><rect x="906" y="232" width="230" height="46" fill="#fff" stroke="#d9d9d9"/><text x="922" y="260" class="onl">Our own console</text><rect x="438" y="80" width="260" height="140" fill="#0088cc"/><text x="568" y="134" text-anchor="middle" class="ohub">Threat platform</text><text x="568" y="160" text-anchor="middle" class="ohs">one published API</text><text x="568" y="182" text-anchor="middle" class="ohs">own identity, tenancy and audit</text></svg><div class="rise d5" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;"><span class="chip"><span class="dotm"></span>OpenAPI 3.1 contract</span><span class="chip"><span class="dotm"></span>Documentation portal</span><span class="chip"><span class="dotm"></span>Sandbox on synthetic data</span><span class="chip"><span class="dotm"></span>OAuth 2.0 and scoped keys</span><span class="chip"><span class="dotm"></span>Signed webhooks</span><span class="chip"><span class="dotm"></span>SDKs and MCP server</span></div><div style="flex-grow:1;"></div><div class="callout rise d6">A partner API gateway is <b>one consumer among many</b>. It gets no special path, and the platform never calls out to it. Dependencies point inward only.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide" data-journey="integ"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Scenario · any system plugs in</div><div class="hrow rise d1"><span class="num">10</span><h2 class="head">An app team integrates from the <b>docs alone</b></h2></div><div class="jsub rise d2"><p class="body">An omnichannel app wants breach exposure in its security centre. Same path for a partner API gateway, a SIEM or a partner platform.</p><div class="ctrl"><button type="button" data-act="prev" aria-label="Previous step">‹ Step</button><button type="button" data-act="play" aria-pressed="true">Pause</button><button type="button" data-act="next" aria-label="Next step">Step ›</button></div></div><div class="lane rise d3" data-lane></div><div class="jbody"><div class="devcol rise d4"><div class="console"><div class="cbar"><div class="bdots"><i></i><i></i><i></i></div><b>api</b><span>threat platform · /v1</span><span class="zr">Illustrative</span></div><div class="cview"><div class="scr" data-s="docs"><div class="cl"><span class="ln"><span class="c-hi">docs portal</span>  <span class="c-dim">generated from the contract</span></span><span class="ln"> </span><span class="ln">Quick start         5 minutes</span><span class="ln">API reference       /v1</span><span class="ln">Integration guides  webhooks, SIEM</span><span class="ln">Changelog           versioned</span><span class="ln"> </span><span class="ln"><span class="c-dim"># no meeting needed to get started</span></span></div></div><div class="scr" data-s="sandbox"><div class="cl"><span class="ln"><span class="c-in">→ GET</span> /v1/credentials?asset=example.test</span><span class="ln">  env   <span class="c-hi">sandbox</span>  <span class="c-dim">synthetic tenant</span></span><span class="ln"> </span><span class="ln"><span class="c-out">← 200 OK</span></span><span class="ln">  records  12  <span class="c-dim">all fake</span></span><span class="ln">  secret   Fa*****01</span><span class="ln"> </span><span class="ln"><span class="c-dim"># build and test without touching real data</span></span></div></div><div class="scr" data-s="keys"><div class="cl"><span class="ln"><span class="c-in">→ POST</span> /oauth/token</span><span class="ln">  grant   client_credentials</span><span class="ln">  scope   credentials:read alerts:read</span><span class="ln"> </span><span class="ln"><span class="c-out">← 200 OK</span></span><span class="ln">  token   eyJ…  <span class="c-dim">expires 3600s</span></span><span class="ln">  tenant  <span class="c-hi">member-za</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># keys per tenant and per integration</span></span></div></div><div class="scr" data-s="call"><div class="cl"><span class="ln"><span class="c-in">→ GET</span> /v1/credentials?asset=example.co.za</span><span class="ln">  asset   <span class="c-out">verified for this tenant</span></span><span class="ln"> </span><span class="ln"><span class="c-out">← 200 OK</span></span><span class="ln">  records     3</span><span class="ln">  identifier  t.m****@example.co.za</span><span class="ln">  secret      Su*****23  <span class="c-dim">masked</span></span><span class="ln">  found_at    2026-11-15</span></div></div><div class="scr" data-s="deny"><div class="cl"><span class="ln"><span class="c-in">→ GET</span> /v1/credentials?asset=other-company.com</span><span class="ln">  asset   <span class="c-red">not verified for this tenant</span></span><span class="ln"> </span><span class="ln"><span class="c-red">← 403 Forbidden</span></span><span class="ln">  error   asset_not_verified</span><span class="ln">  audit   <span class="c-out">logged ✓</span></span><span class="ln"> </span><span class="ln"><span class="c-dim"># the platform cannot be used to look at anyone else</span></span></div></div><div class="scr" data-s="hook"><div class="cl"><span class="ln"><span class="c-in">→ POST</span> https://app.example/hooks/exposure</span><span class="ln">  event      credential.exposed</span><span class="ln">  signature  <span class="c-out">signed ✓</span></span><span class="ln">  retries    up to 5</span><span class="ln">  replay     available 30 days</span><span class="ln"> </span><span class="ln"><span class="c-out">← 200 OK</span>  delivered</span></div></div></div></div><div class="devcap">What the integrator sees · illustrative values</div></div><div class="jpanel rise d5"><div class="jcap" aria-live="polite"><div class="stepk" data-k></div><h3 data-t></h3><p data-d></p></div><ol class="steps" data-steps></ol><div class="jnote"><span class="ping-dot"></span>Gate for phase 2: a second system integrates from the docs alone.</div></div></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Autonomous agents</div><div class="hrow rise d1"><span class="num">11</span><h2 class="head">Nine agents around the pipeline, <b>never inside the controls</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xg4 rise d3" data-cycle="1200" style="margin-top:22px;gap:16px;align-items:start;"><div class="xsq"><h4>Collect</h4><small>Layers 1 and 2</small><div class="xt" data-ci><b>Collection Orchestrator</b><span>Runs crawlers and monitors. Repairs an adapter when a source moves.</span><em>Phase 1</em></div><div class="xt" data-ci><b>Source Scout</b><span>Finds and vets new public leak sites and channels.</span><em>Phase 2</em></div><div class="xt" data-ci><b>Parser Smith</b><span>Works out unknown dump formats and builds the parser.</span><em>Phase 2</em></div></div><div class="xsq"><h4>Understand</h4><small>Layer 4</small><div class="xt" data-ci><b>Exposure Analyst</b><span>Decides if a hit is new, how severe, and writes the alert.</span><em>Phase 1</em></div><div class="xt" data-ci><b>Leak Watch</b><span>Reads leak posts for our brands and critical suppliers.</span><em>Phase 1</em></div></div><div class="xsq"><h4>Act</h4><small>Through the public API</small><div class="xt" data-ci><b>Response Agent</b><span>Runs the playbook: reset, revoke sessions, open the ticket.</span><em>Phase 2</em></div><div class="xt" data-ci><b>Subscriber Care</b><span>Turns a subscriber hit into the right warning, per market.</span><em>Phase 3</em></div></div><div class="xsq"><h4>Serve and govern</h4><small>Layers 5 and 6</small><div class="xt" data-ci><b>Integration Concierge</b><span>The plain-language door for analysts and integrators.</span><em>Phase 2</em></div><div class="xt" data-ci><b>Governance Sentinel</b><span>Watches the audit trail and the other agents. Flags only.</span><em>Phase 2</em></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Agents do the judgement work. The scope filter, masking, matcher and audit <b>stay as code</b>. They run on the governed runtime we already have, and the full story is in the agents deck.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Guardrails</div><div class="hrow rise d1"><span class="num">12</span><h2 class="head">We would hold other people’s <b>passwords</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xmid" style="display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:28px;align-items:stretch;"><div class="xredp rise d3"><div class="st">No collection before sign-off.</div><p>Legal, the Privacy Office and cyber security leads agree the purpose, the sources and the handling rules in writing first.</p><p style="font-size:12.5px;">Questions for Legal, not answers: Cybercrimes Act sections 2 and 7, POPIA, and sector regulations.</p></div><div class="xg2 rise d4" data-cycle="1500" style="gap:10px;"><div class="xt" data-ci><b>Member data only</b><span>A scope filter sits in front of the index.</span></div><div class="xt" data-ci><b>Prove you own it</b><span>No results for an asset until ownership is verified.</span></div><div class="xt" data-ci><b>Passwords masked by default</b><span>Keyed hash for matching, masked form for display.</span></div><div class="xt" data-ci><b>Passive collection only</b><span>No purchasing, no trading, no contact with threat actors.</span></div><div class="xt" data-ci><b>Isolated collection enclave</b><span>No route to the corporate network. Hostile files stay sandboxed.</span></div><div class="xt" data-ci><b>Everything audited</b><span>Every query, export and reveal against a named user.</span></div><div class="xt" data-ci><b>Retention with a reason</b><span>Raw dumps kept only as long as parsing needs them.</span></div><div class="xt" data-ci><b>Publish our blind spots</b><span>Our own methodology page: what we see and what we miss.</span></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">A breach index is a defensive tool that looks like an attacker’s toolkit. <b>The difference is governance</b>, and it exists before the first record lands.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Capability</div><div class="hrow rise d1"><span class="num">13</span><h2 class="head">Parity is a journey. Here is the <b>order</b>.</h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xg4 xbig" style="margin-top:34px;gap:26px;"><div class="xcol p1 rise d3"><h4>Phase 1 · first signal</h4><ul><li>Breach credentials from our own collection</li><li>Stealer log credentials</li><li>Ransomware victim tracking</li><li>Domain monitoring and alerts</li><li>Multi-tenant platform and open API</li><li>Documentation portal and sandbox</li><li>First three agents</li></ul></div><div class="xcol p2 rise d4"><h4>Phase 2 · own eyes</h4><ul><li>Session tokens</li><li>Leaked API keys and service tokens</li><li>Leaked file search</li><li>Lookalike domains</li><li>Subscriber matching pilot, one market</li><li>SDKs, event stream, MCP server</li><li>Five more agents, response with approval</li></ul></div><div class="xcol p3 rise d5"><h4>Phase 3 · product</h4><ul><li>First member organisations onboarded</li><li>Subscriber self-check and alerts</li><li>Partner APIs and channels plugged in</li><li>Metering and billing hooks</li><li>Subscriber Care agent</li><li>Public methodology page</li></ul></div><div class="xcol p0 rise d6"><h4>Parked</h4><ul><li>Licensed data backfill</li><li>Hash cracking to plaintext</li><li>Exposed database harvesting</li><li>Phishing kit credential recovery</li><li>Private forum access</li></ul></div></div><div style="flex-grow:1;"></div><div class="callout rise d7">The parked items either need a Legal ruling or would mean touching attacker infrastructure. <b>None of them blocks phase 1.</b></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Roadmap</div><div class="hrow rise d1"><span class="num">14</span><h2 class="head">Four phases, each with a <b>gate</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xtrack rise d3"><div class="prog" data-prog="9"></div></div><div class="xph xbig rise d3"><div class="now"><h4>Phase 0 · Foundation</h4><div class="when">Week 1</div><ul><li>Purpose and member scope</li><li>Legal, Privacy and Cyber briefing</li><li>API contract and tenancy model</li><li>Skeleton pipeline on synthetic data</li></ul><div class="xgate"><b>Gate</b> written sign-off on sources and handling rules</div></div><div class=""><h4>Phase 1 · First signal</h4><div class="when">Weeks 2 to 6</div><ul><li>Collection enclave, first sources</li><li>Scope filter, matcher, alerts</li><li>Docs portal and sandbox</li><li>member domains monitored</li><li>First three agents live</li></ul><div class="xgate"><b>Gate</b> first real exposure found and remediated</div></div><div class=""><h4>Phase 2 · Own eyes</h4><div class="when">Weeks 7 to 12</div><ul><li>Telegram, paste, certificate sources</li><li>Sessions, secrets, documents</li><li>Subscriber matching pilot</li><li>African source programme</li><li>Five more agents</li></ul><div class="xgate"><b>Gate</b> a second system integrates from the docs alone</div></div><div class=""><h4>Phase 3 · Product</h4><div class="when">Quarter 2 onward</div><ul><li>First member organisations onboarded</li><li>Subscriber alerts in member channels</li><li>Partner APIs and channels plugged in</li><li>Metering and billing hooks</li><li>Subscriber Care agent</li></ul><div class="xgate"><b>Gate</b> first external integration live</div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Durations are estimates for a small team working with AI coding agents. <b>Treat them as a starting bid.</b></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Team</div><div class="hrow rise d1"><span class="num">15</span><h2 class="head">Seven workstreams, <b>people and agents</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xbig" style="display:grid;grid-template-columns:1.25fr .75fr;gap:32px;margin-top:26px;align-items:start;"><div class="rise d3"><div class="crumbk" style="color:#000;">Workstreams and first deliverables</div><table class="tbl"><tr><th>Workstream</th><th>First deliverable</th></tr><tr><td>Product and governance</td><td>Purpose statement and the Legal brief</td></tr><tr><td>Architecture</td><td>Spec pack: schema, OpenAPI, decision records</td></tr><tr><td>Collection</td><td>Adapter interface and the ransomware tracker</td></tr><tr><td>Data platform</td><td>Pipeline end to end on synthetic records</td></tr><tr><td>Matching</td><td>Plant a synthetic record, receive the alert</td></tr><tr><td>Integration layer</td><td>Contract and docs site against the sandbox</td></tr><tr><td>Security and privacy</td><td>Threat model, handling rules as tests</td></tr></table></div><div class="rise d4"><div class="crumbk" style="color:#000;">Build-time AI agents</div><div data-cycle="1300" style="display:flex;flex-direction:column;gap:7px;"><div class="xt xa" data-ci><b>spec-keeper</b><span>guards schema and contract</span></div><div class="xt xa" data-ci><b>collector</b><span>adapters and crawlers</span></div><div class="xt xa" data-ci><b>parser</b><span>formats and normalisation</span></div><div class="xt xa" data-ci><b>index-matcher</b><span>storage, matching, alerts</span></div><div class="xt xa" data-ci><b>integration</b><span>API, docs, sandbox, SDKs</span></div><div class="xt xa" data-ci><b>guardrail-reviewer</b><span>checks every change</span></div></div></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Owners are roles for now. <b>Names go in on Monday.</b> The guardrail reviewer reads every change before merge.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="badge" aria-hidden="true"><img data-badge alt=""></div><div class="pad"><div class="crumbk rise d1">Monday</div><div class="hrow rise d1"><span class="num">16</span><h2 class="head">Five things to do <b>first</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div><div class="xg5 xbig" style="margin-top:34px;gap:14px;"><div class="xn ctx "><i>1</i><b>Write the purpose in one sentence</b><span>A standalone threat exposure platform, protecting registered members, their people and their customers.</span></div><div class="xn ctx c2"><i>2</i><b>Book Legal, Privacy and cyber security leads</b><span>Take the guardrails as the agenda. Ask what dark web monitoring already exists.</span></div><div class="xn ctx c3"><i>3</i><b>Name the owners</b><span>Seven workstreams, one name each.</span></div><div class="xn ctx c4"><i>4</i><b>Open the repo, run the kickoff prompt</b><span>Phase 0 uses synthetic data only, so it can start now.</span></div><div class="xn ctx "><i>5</i><b>Draw up the member scope list</b><span>Domains and brands per market first. Subscriber matching goes to Privacy as a design question.</span></div></div><div style="flex-grow:1;"></div><div class="callout rise d6">Phase 0 needs no real data and no sign-off to begin. <b>Nothing real is collected until the gate is passed.</b></div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Why now · the 2026 threat landscape</div><div class="hrow rise d1"><span class="num">17</span><h2 class="head">Customers get exposed <b>without the company being hacked</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div>
+<p class="body rise d2" style="margin-top:14px;max-width:1000px;">Research by the programme lead, covering 20 November 2025 to 20 November 2026, finds four routes to exposure. Each one ends in the same place: credentials, identities and records published where attackers can use them.</p>
+<div class="xg2 xd5" style="margin-top:20px;gap:14px;grid-template-columns:repeat(2,1fr);"><div class="card accent ctx c1"><div class="t">Shared infrastructure, shared exposure</div><div class="d">A flaw in a reverse proxy, KYC provider or managed service exposes the customers of every organisation using it. NGINX, Java, PHP and React all had critical flaws this year.</div></div><div class="card accent ctx c2"><div class="t">Trusted tools became the attack</div><div class="d">The Trivy and LiteLLM package compromises shipped credential-stealing code through tools teams trust, including security tools.</div></div><div class="card accent ctx c3"><div class="t">AI changes attacker economics</div><div class="d">Adversaries use agentic frameworks to automate reconnaissance, credential discovery and exploitation. LLMjacking is now demonstrated.</div></div><div class="card accent ctx c4"><div class="t">South Africa: identity fraud fuel</div><div class="d">RelyComply, Avo, Bob Shop, Travelstart, Lesaka, MIP and others: leaked ID numbers, FICA records and booking references make scams credible.</div></div></div>
+<div style="flex-grow:1;"></div><div class="callout rise d7"><b>The common thread:</b> patching alone is not enough. Once secrets, data or tokens are out, someone has to find them, match them to their owner and act, fast. That is what this platform does.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide"><div class="pad"><div class="crumbk rise d1">Fit with the adequacy standard</div><div class="hrow rise d1"><span class="num">18</span><h2 class="head">Where Cyber Threat Hunter <b>adds value</b></h2></div><div class="rule wipe d2" style="margin-top:14px;"></div>
+<div class="xg2 xd5" style="margin-top:22px;gap:12px;grid-template-columns:repeat(3,1fr);"><div class="card accent ctx c1"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Continuous exposure management</div><span class="tag amb">Partly</span></div><div class="d">Finds what is already exposed: leaked credentials, sessions and lookalike domains. Patch tracking for NGINX-style CVEs is a natural extension, not built yet.</div></div><div class="card accent ctx c2"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Identity, credential and privilege containment</div><span class="tag ok">Core</span></div><div class="d">Stealer logs, combo lists and session tokens matched to members, with alerts that trigger resets and revoked sessions.</div></div><div class="card accent ctx c3"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Software and supplier provenance</div><span class="tag amb">Partly</span></div><div class="d">Leak Watch reads ransomware leak sites and channels for members’ critical suppliers, the RelyComply and AZOZA pattern.</div></div><div class="card accent ctx c4"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">AI-specific execution controls</div><span class="tag amb">Partly</span></div><div class="d">Leaked API keys and machine identities (the LiteLLM and Trivy fallout) are in scope. In-gateway controls stay with each organisation.</div></div><div class="card accent ctx c5"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">Detection, incident response and recovery</div><span class="tag ok">Core</span></div><div class="d">Signed webhooks and one API feed SIEM, SOAR and identity providers, with an audit trail behind every alert.</div></div><div class="card accent ctx c6"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div class="t">POPIA sections 21 and 22</div><span class="tag ok">Supports</span></div><div class="d">Early evidence of a compromise helps operators and responsible parties notify the Information Regulator and data subjects quickly.</div></div></div>
+<div style="flex-grow:1;"></div><div class="callout rise d7"><b>A national layer:</b> the standard sets what each organisation must have in place. Cyber Threat Hunter gives every member the same outside-in view of what attackers already hold about them, and a single API to act on it.</div></div><div class="slide-foot"><span>Cyber Threat Hunter · foundation plan v0.6</span><span>Independent cyber resilience programme</span></div></section>
+<section class="slide hero"><div class="oa-radar" aria-hidden="true"><s></s><i></i><i></i><i></i><b></b></div>
+  <div class="xlens" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="brand-lockup rise d1"><i class="xsm" aria-hidden="true"></i><span>The foundation</span></div>
+    <h1 class="title rise d2" style="margin-top:24px;max-width:720px;font-size:54px;">Our platform. Our data. <b>Open</b> to every channel.</h1>
+    <div class="rule rise d3" style="margin-top:24px;background:#fff;"></div>
+    <div style="flex-grow:1;"></div>
+    <div class="x3 rise d4" style="max-width:860px;">
+      <div><b>Agreed</b>Our own platform, standalone and agnostic. Own collection only. Member data only. Agents on the governed runtime.</div>
+      <div><b>To decide</b>Hosting for the corpus, plaintext secrets, the subscriber matching design.</div>
+      <div><b>Monday</b>Phase 0 starts on synthetic data while Legal, Privacy and Cyber Security review the guardrails.</div>
+    </div>
+    <p class="rise d7" style="margin:26px 0 0;font-size:12px;color:#fff;">Cyber Threat Hunter &nbsp;|&nbsp; foundation plan v0.6 &nbsp;|&nbsp; internal | confidential &nbsp;|&nbsp; <b>Cyber Threat Hunter</b></p>
+  </div>
+</section>
+  </div>
+</div>
+
+<div id="dots"></div>
+<div id="nav">
+  <button class="nav-btn" id="prev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+  <span id="counter">1</span>
+  <button class="nav-btn" id="next" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+</div>
+<script>
+window.DECK = { journeys: {
+ emp: {
+  nodes: [
+    {t: 'Public channel', d: 'log is posted'},
+    {t: 'Collector', d: 'isolated enclave'},
+    {t: 'Quarantine', d: 'sandboxed parse'},
+    {t: 'Scope filter', d: 'ours or not'},
+    {t: 'Index', d: 'masked · hashed'},
+    {t: 'Alert', d: 'signed webhook'},
+    {t: 'Reset', d: 'identity provider', k: 'cf'}
+  ],
+  steps: [
+    {a: 0, b: 1, s: 'post', t: 'A stealer log is posted publicly', d: 'A threat actor shares a log archive in a public Telegram channel. Our collector reads it. It never buys, trades or talks.'},
+    {a: 1, b: 2, s: 'parse', t: 'It is unpacked in a sandbox', d: 'The archive is a hostile file. It is opened and parsed inside the enclave, which has no route to the corporate network.'},
+    {a: 2, b: 3, s: 'scope', t: 'The scope filter decides', d: 'Of 41,208 records, three belong to member domains. The other 41,205 are discarded and never reach the index.', dur: 6400},
+    {a: 3, b: 4, s: 'index', t: 'Only our records are stored', d: 'Each record is kept with a masked secret, a keyed hash for matching, and where and when it was found.'},
+    {a: 4, b: 5, s: 'alert', t: 'The matcher fires an alert', d: 'The domain is a verified asset, so a signed webhook lands in the security team’s queue with full provenance.'},
+    {a: 5, b: 6, s: 'reset', t: 'Reset before it is used', d: 'The identity provider forces a password reset and revokes live sessions. The audit log closes the loop.', dur: 6800}
+  ]
+ },
+ sub: {
+  nodes: [
+    {t: 'Market', d: 'sends hashes'},
+    {t: 'Vault', d: 'holds the key'},
+    {t: 'Dump', d: 'published breach'},
+    {t: 'Scope filter', d: 'hash and check'},
+    {t: 'Hit', d: 'stored by hash'},
+    {t: 'Market', d: 'resolves locally'},
+    {t: 'Subscriber', d: 'warned in channel', k: 'cf'}
+  ],
+  steps: [
+    {a: 0, b: 1, s: 'hashes', t: 'The market sends hashes, not numbers', d: 'Each market supplies keyed hashes of its subscriber identifiers. Raw mobile numbers and emails never leave the market.'},
+    {a: 1, b: 1, s: 'key', t: 'The key stays in the vault', d: 'The same key is used to hash every incoming identifier. It lives in a hardware-backed vault and cannot be exported.'},
+    {a: 2, b: 3, s: 'dump', t: 'A dump with mobile numbers surfaces', d: 'Each identifier in the dump is hashed and checked against the market’s set. No match means the record is discarded.'},
+    {a: 3, b: 4, s: 'hit', t: 'A match is stored against the hash', d: 'The platform now knows a subscriber is exposed and what was leaked. It does not know who that subscriber is.'},
+    {a: 4, b: 5, s: 'resolve', t: 'Only the market resolves it', d: 'The hit goes to the owning market, which turns the hash back into a real subscriber inside its own systems.'},
+    {a: 5, b: 6, s: 'warn', t: 'The subscriber is warned', d: 'Through a member channel they already use, with counts and guidance only. The leaked data itself is never shown.', dur: 6800}
+  ]
+ },
+ integ: {
+  nodes: [
+    {t: 'Docs portal', d: 'read the contract'},
+    {t: 'Sandbox', d: 'synthetic tenant'},
+    {t: 'Keys', d: 'OAuth · scopes'},
+    {t: 'Live API', d: '/v1'},
+    {t: 'Ownership check', d: 'verified assets only'},
+    {t: 'Webhook', d: 'signed alerts', k: 'cf'}
+  ],
+  steps: [
+    {a: 0, b: 0, s: 'docs', t: 'A team opens the docs', d: 'The portal is generated from the API contract: reference, quick start, guides and changelog. The team starts on its own.'},
+    {a: 0, b: 1, s: 'sandbox', t: 'They build against the sandbox', d: 'A synthetic tenant with fake records lets them build and test the whole flow without touching real data.'},
+    {a: 1, b: 2, s: 'keys', t: 'They get scoped credentials', d: 'OAuth client credentials are issued per tenant and per integration, limited to the scopes that integration needs.'},
+    {a: 2, b: 3, s: 'call', t: 'They call the live API', d: 'The same request now returns real exposure for an asset their tenant has verified. Secrets come back masked.'},
+    {a: 3, b: 4, s: 'deny', t: 'An unverified asset is refused', d: 'Ask about a domain the tenant has not proved it owns and the answer is 403. The attempt is written to the audit log.', dur: 6400},
+    {a: 4, b: 5, s: 'hook', t: 'Alerts arrive on their webhook', d: 'From here new exposures are pushed, signed and retried. The app shows them without ever polling.', dur: 6800}
+  ]
+ }
+} };
+</script>
+<script>
+(function () {
+  var LOGO = "data:image/png;base64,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", BADGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUAAAD+/v7+/v4DAwPlAgLs5+cmJiYWFhbY2NjHx8eXl5c3ODhGRkb///94eHiIiIhoaGi3t7dWVlanp6f+/v7+/v7+/v4A///62dn////sODjnFxcAf3/1lJTuVFTsRkb5x8fyiIj2pqb////qJyfxd3fvZ2f3uLgAVVW5eXm+wcG719fYBwfTMzPHvLwiGxtONzdfYGB+gYGLKiqONzePQUGAfn6gnp7MHBze7OzW9fUAAAAAAAAAAAAAAAAAAABdYJk0AAAAQHRSTlMA/gP/////////////K////////65VggH/z///Av///////2v/////A////////////////////////wAAAAAArf0LIgAAB/dJREFUeNrtW2eXmzoQXcASoixF2IZ1705eyuv1//+wNyPApkhYYDv7IdHJya6xzeWO7jRJ+/LyYzxgpOLfd8f53b5931j8EOy7D/MyvjGo6tWzFHXl+FqMxuWnQJc3n0yn07FRjDG8mNTeHuqZqs+YOc+3tzejNeBizl0F/eGOaYX/9mOjY4z3Zjft/nzFzSadqAX2pPz0Q+IgEpm+GVrjbWqqDd4hqlRK15waPQZAS0kvFn3pvo6NXmP8Kie96CWq3rAFtIz0ogddc2IMGhPz5Y6IAl+t0iWEMUZ0SUvNnWri1lyIhdz3/CjRhAbXMofZGnBLqsxxmBNQC4cXOrrm1rR2qsAlTuh7nkdty6K+Z1l29GhkOW4cctvKuUZunETUokk55w9ATlW4zgU2iFFZJLSsgAlc1x2EvNDiywLbolEQREHCiiehloeIDCYgcN2YMSd23fJdDeRUS1eJZ9khEr3cyvGBvWsYkbCD7QVh5MHDqdj3mucrrgGGpXUtERcERgOhcRScXYjdHTTPC2ncIAbjluU3rCiQC88KPRsGpQDuE71IknYl/QLXDUBZXsuILPnLR8X9HDEC0wsTnAB/j6kiiW5xUBqaJMiMhpIbkvg3n3rBT5cLLlUy1p5myEf5zUOcS+7KifzLPn367/oysDqAjVct5NLQCc5b6ChvR0iWlSGERG0p1I2tTzhGWakSAtktj6vZbLU9Z4V1YI4T4x7KpbJIIJNVAbtZrg6jz6P56rjd7jb4IQco85gYw/VlFvUVgwmOFLjL9Xw0Gh2O5+x8OszXS2T9N+1Enpo3XAqe7BIYqdx22XINsPPVFvB2M/h1hsgMjN2Vtm5RLgkjMHfkfA8ANjohzQ3iAjI+A06zHRqalCXSersAy59fkJyvNuIZRvmYLQlOs21F6nq7W16lpNWMM7TzSOCC0Wcl8iaPN5wNE/YlWIIX21LGmTD0YVuoe3fMoedobId3uVSnsOGdciYD25bFyt1qjoY+VxQukNc7IqJIh7y6OhvT3JeW5haNZTO8Fo6UVbQmOB+OMMuu3VUJ7jsZl5aOfWm2yWFmu4q/Zkc0/hxV/pXbUBfEyvRoqgmX0kJgWewlRwwd60312jmXG3pU/CvWSYgsK/1flZSvmlYyXpUg17ER19ZZHuAh7kSJ4yRhEDapq3V9ceIbwDXGREz76JBfgxLcsnkYcGrTptDUrlyGyzzoU0kRRU6XeNFQ17qwAnoz9X2sw7xmbjM1GJPQtvxYMcfzU4Vytp2Vqi7qJe77PofaqFm7KBmbL/vrp2IoayMmdyegXJ3ieeHHZUWGZVgC5Uur4t0rkM2XyooDi/CRW065aVHe5hfO7Uq0ZbGpCri21BEjcsUp0UEYy7YiN82Ouwzfyc7C0KP5skEO64hWOldlqJqp82wDrsEIcXDEIQzX/fglD84rKD2yrAiYIknUBs5US5wKU1cyRIUzDxM3iKB54hTE6nm//PFPjnxYr1arIjsdmoRFJeRo5olK+Ci/HkCf4HEOeD60xxR6ZGhYfv88aoz5sYmLBZukUJSHkDaw4bjco9TzxeBBmAeGP7/UcUUBUseF+BUSYzgwRN+Qez40ozC7sYMNaQRe9nF9mF/pzlp2DlTllz4w9kmuC/oiZekOqS/4el6eVjNMzLPZertpza+y7OsDDG5UvTFENGyXofbYnlbr03a5y5p6BknaUWzcDdy4Lc/7dGhgRAfTXAYhOa5jPAG4q27PnT9wjIcDE+hHaaU9bSpC6NnpV2m2Aojq1ravXO3BFZOA9S00GyFTZczA813VvUPoMNV15l4rSaiRQ3XTHABh0ruNqaXFLmurV3AD9bJTV1rUMnW+GjQIeK8uQfR2PFjiDAHWKva6ndnnsQYwlA79i73OkVBPsThSBSZJ6NZU2MFYJ4SI8KSKTRVgknDPq8XOjoLe1AOGWogo3akAJolP7XpWVrcwlaZt4AiKFALT4dsUautK/TPWalMHulNo5V01lC6QTOol7l6rMe+EjV2nG5hFYGY7IbUlgu7GXCdPOIHvyqc+8XNxJRQX0IkRVUq+7jU2HV2DbKRLbyQJvLyoxe0EnjCD+RXglqYXfV0ZU7IkBYH7gHlFxsR1DPiJH7yI68Zyk06GwkZUEkBiXFOPxJ4INteO+GFf3OnmAptG2GSRJNvni64iSAqTMHHluoAjm+G0b1J2Jb0zbl7wInYEYv01qTa6U43V29vCjiWrlqI9LH71cf0Vd4kuuHJJp32Fjb1zsyUTSiLlc3GGZrkaWmtvQIOywyuyua5d5MDoTJHDojrhHpshXaNd1Amgog7FvQyoc/2YdBNeqPfZ1BkZIqJq3nEXBUNm2HeXT0Nf6KJJu8O4SgA3X1nfDa/m0QBpWW9Zbv1BKkEljjzKL5VIc4tv0ansye2weWmhoIkWG6ykki3ca381dDtVoeuKlya40eg9ZBv3NrLY4Sr2zeEZbOVice9jAreQC3kR3PaRrgGqcNM7kR3cAXRjF08QqJu4+45FyHUt9lpxlZbyRHv/Nn0Ecr5vbnNX2TtK+Jpax+rMzlNruD7s8VC5LjGeDD9mdCOSdJ45Gr/cd7zpmxyrWjz7IFmvQ4oPPDrX8wDqww4LpkM09uzjkeojg3cfCE2HQj/7CKz6uNVdh351hf3QY85pqmvnBx/sXiwep7UnHWV/8OH97+vPYj4s7pD4O301fXkX7PcbP/7859uOZ4jkf6BGiWjRk89KAAAAAElFTkSuQmCC";
+  document.querySelectorAll('img[data-logo]').forEach(function (img) { img.src = LOGO; });
+  document.querySelectorAll('img[data-badge]').forEach(function (img) { img.src = BADGE; });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var DECK = window.DECK || { journeys: {} };
+
+  /* guard list (used by any journey state named "guards") */
+  var GUARDS = ['Authenticate','Resolve tool','Validate input','Market scope','Never-delegable','Agent edge and mandate','Subject binding','Consent and step-up','Caps','Approval','Idempotency'];
+  function guardRows(slide) {
+    var wrap = slide.querySelector('[data-guards]');
+    if (!wrap) return [];
+    return GUARDS.map(function (g, k) {
+      var d = document.createElement('div'); d.className = 'g';
+      d.innerHTML = '<span class="n"></span><span class="nm"></span><span class="st">WAIT</span>';
+      d.querySelector('.n').textContent = k + 1; d.querySelector('.nm').textContent = g;
+      wrap.appendChild(d); return d;
+    });
+  }
+  function runGuards(gEls, push) {
+    gEls.forEach(function (g) { g.className = 'g'; g.querySelector('.st').textContent = 'WAIT'; });
+    var t = 500;
+    gEls.forEach(function (g, k) {
+      push(setTimeout(function () {
+        if (k === 9) { g.className = 'g hold'; g.querySelector('.st').textContent = 'HOLD'; }
+        else { g.className = 'g ok'; g.querySelector('.st').textContent = 'PASS'; }
+      }, t));
+      t += 300;
+      if (k === 9) {
+        push(setTimeout(function () { g.className = 'g ok'; g.querySelector('.st').textContent = 'APPROVED'; }, t + 1400));
+        t += 1700;
+      }
+    });
+  }
+
+  var engines = {};
+  var W = 1136, NODE_H = 68, TRACK_Y = 86;
+
+  function buildJourney(slide) {
+    var key = slide.dataset.journey, cfg = DECK.journeys[key];
+    var lane = slide.querySelector('[data-lane]');
+    var n = cfg.nodes.length, gap = n > 5 ? 12 : 22;
+    var colW = (W - gap * (n - 1)) / n;
+    var cx = cfg.nodes.map(function (_, i) { return i * (colW + gap) + colW / 2; });
+    var gEls = guardRows(slide);
+
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 100');
+    svg.setAttribute('aria-hidden', 'true');
+    function el(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+    el('line', {x1: cx[0], y1: TRACK_Y, x2: cx[n - 1], y2: TRACK_Y, 'class': 'track'});
+    cx.forEach(function (x) { el('line', {x1: x, y1: NODE_H, x2: x, y2: TRACK_Y, 'class': 'stub'}); });
+    var segOn = el('line', {x1: 0, y1: TRACK_Y, x2: 0, y2: TRACK_Y, 'class': 'seg-on'});
+    var halo = el('circle', {cx: 0, cy: TRACK_Y, r: 9, 'class': 'self-halo'});
+    halo.style.transformBox = 'fill-box'; halo.style.transformOrigin = 'center';
+    var stops = cx.map(function (x) { return el('circle', {cx: x, cy: TRACK_Y, r: 6, 'class': 'stop'}); });
+    var packet = el('circle', {cx: 0, cy: TRACK_Y, r: 7, 'class': 'packet'});
+    lane.appendChild(svg);
+
+    var nodeEls = cfg.nodes.map(function (nd, i) {
+      var d = document.createElement('div');
+      d.className = 'lnode' + (nd.k ? ' k-' + nd.k : '');
+      d.style.left = (i * (colW + gap)) + 'px';
+      d.style.width = colW + 'px';
+      d.innerHTML = '<div class="t"></div><div class="d"></div>';
+      d.querySelector('.t').textContent = nd.t;
+      d.querySelector('.d').textContent = nd.d;
+      lane.appendChild(d);
+      return d;
+    });
+
+    var scr = {};
+    slide.querySelectorAll('.scr').forEach(function (s) { (scr[s.dataset.s] = scr[s.dataset.s] || []).push(s); });
+    var capK = slide.querySelector('[data-k]'), capT = slide.querySelector('[data-t]'), capD = slide.querySelector('[data-d]');
+    var stepsEl = slide.querySelector('[data-steps]');
+    var playBtn = slide.querySelector('[data-act="play"]');
+
+    var btns = cfg.steps.map(function (st, i) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.textContent = st.t;
+      b.addEventListener('click', function () { go(i); });
+      li.appendChild(b); stepsEl.appendChild(li); return b;
+    });
+
+    var idx = 0, playing = !reduce, timer = null, t0 = performance.now(), active = false, raf = null, sub = [];
+    function push(t) { sub.push(t); }
+
+    function apply() {
+      sub.forEach(clearTimeout); sub = [];
+      var st = cfg.steps[idx];
+      capK.textContent = 'Step ' + (idx + 1) + ' of ' + cfg.steps.length;
+      capT.textContent = st.t; capD.textContent = st.d;
+      btns.forEach(function (b, i) { if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      Object.keys(scr).forEach(function (k) {
+        var on = k === st.s;
+        scr[k].forEach(function (el) {
+          if (on) { el.classList.remove('show'); void el.offsetWidth; }
+          el.classList.toggle('show', on);
+        });
+      });
+      var lo = Math.min(st.a, st.b), hi = Math.max(st.a, st.b);
+      nodeEls.forEach(function (e, i) { e.classList.toggle('on', i === st.a || i === st.b); });
+      stops.forEach(function (c, i) { c.classList.toggle('on', i >= lo && i <= hi); });
+      if (st.a !== st.b) {
+        segOn.setAttribute('x1', cx[lo]); segOn.setAttribute('x2', cx[hi]); segOn.style.display = '';
+        halo.classList.remove('on'); packet.style.display = '';
+      } else {
+        segOn.style.display = 'none'; packet.style.display = 'none';
+        halo.setAttribute('cx', cx[st.a]); halo.classList.remove('on'); void halo.getBBox(); halo.classList.add('on');
+      }
+      if (st.s === 'guards' && gEls.length) runGuards(gEls, push);
+      t0 = performance.now();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing || !active) return;
+      var st = cfg.steps[idx];
+      timer = setTimeout(function () { idx = (idx + 1) % cfg.steps.length; apply(); schedule(); }, st.dur || (idx === cfg.steps.length - 1 ? 6200 : 5200));
+    }
+    function go(i) { idx = (i + cfg.steps.length) % cfg.steps.length; apply(); schedule(); }
+    function syncPlay() { playBtn.textContent = playing ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(playing)); }
+    playBtn.addEventListener('click', function () { playing = !playing; syncPlay(); schedule(); });
+    slide.querySelector('[data-act="prev"]').addEventListener('click', function () { go(idx - 1); });
+    slide.querySelector('[data-act="next"]').addEventListener('click', function () { go(idx + 1); });
+
+    function tick(now) {
+      if (!active) return;
+      var st = cfg.steps[idx];
+      if (st.a !== st.b && !reduce) {
+        var f = ((now - t0) / 1500) % 1;
+        packet.setAttribute('cx', cx[st.a] + (cx[st.b] - cx[st.a]) * f);
+        packet.setAttribute('opacity', f > 0.88 ? (1 - f) / 0.12 : 1);
+      } else if (st.a !== st.b) {
+        packet.setAttribute('cx', cx[st.b]);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    syncPlay();
+    return {
+      start: function () { active = true; idx = 0; apply(); schedule(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); },
+      stop: function () { active = false; clearTimeout(timer); sub.forEach(clearTimeout); sub = []; cancelAnimationFrame(raf); }
+    };
+  }
+  document.querySelectorAll('.slide[data-journey]').forEach(function (s) { engines[s.dataset.journey] = buildJourney(s); });
+
+  var SIM = {};
+
+  SIM.scope = (function () {
+    var root = document.querySelector('[data-sim="scope"]');
+    if (!root) return { enter: function () {}, leave: function () {} };
+    var grid = root.querySelector('[data-grid]');
+    var eS = root.querySelector('[data-sc]'), eK = root.querySelector('[data-kp]'), eD = root.querySelector('[data-ds]'), cap = root.querySelector('[data-cap]');
+    var NC = 200, PER = 5000, keep = {17: 310, 43: 95, 68: 420, 101: 60, 137: 230, 171: 125}, TOTAL = 1240;
+    var cells = [], t = null, k = 0, kept = 0;
+    for (var c = 0; c < NC; c++) { var e = document.createElement('i'); grid.appendChild(e); cells.push(e); }
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    function upd() { var sc = k * PER; eS.textContent = fmt(sc); eK.textContent = fmt(kept); eD.textContent = fmt(sc - kept); }
+    function done() { cap.textContent = fmt(NC * PER - TOTAL) + ' records about other people never reach our index. ' + fmt(TOTAL) + ' are ours to act on.'; }
+    function reset() { k = 0; kept = 0; cells.forEach(function (x) { x.className = ''; }); upd(); cap.textContent = 'A published dump lands in quarantine. The scope filter checks every record.'; }
+    function step() {
+      if (k >= NC) { done(); return; }
+      for (var j = 0; j < 4 && k < NC; j++) { if (keep[k]) { cells[k].className = 'k'; kept += keep[k]; } else { cells[k].className = 'x'; } k++; }
+      upd(); t = setTimeout(step, 75);
+    }
+    function play() {
+      clearTimeout(t); reset();
+      if (reduce) { k = NC; kept = TOTAL; cells.forEach(function (x, n) { x.className = keep[n] ? 'k' : 'x'; }); upd(); done(); return; }
+      t = setTimeout(step, 1100);
+    }
+    root.querySelector('[data-replay]').addEventListener('click', function (ev) { ev.stopPropagation(); play(); });
+    return { enter: play, leave: function () { clearTimeout(t); } };
+  })();
+
+  /* ---------- deck ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsWrap = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var i = 0, timers = [];
+
+  slides.forEach(function (s, n) {
+    var b = document.createElement('button');
+    b.className = 'dot-n' + (n === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+    b.addEventListener('click', function (e) { e.stopPropagation(); go(n); });
+    dotsWrap.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function countUp(el, delay) {
+    var target = parseFloat(el.dataset.n), dec = el.dataset.d !== undefined ? +el.dataset.d : 1, suf = el.dataset.s || '';
+    el.textContent = (reduce ? target : 0).toFixed(dec) + suf;
+    if (reduce) return;
+    timers.push(setTimeout(function () {
+      var s0 = performance.now(), dur = 1300;
+      (function step(t) {
+        var p = Math.min((t - s0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * e).toFixed(dec) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      })(s0);
+    }, delay));
+  }
+
+  function animate(s) {
+    timers.forEach(clearTimeout); timers = [];
+    s.querySelectorAll('.fill, .split .seg, .prog').forEach(function (f, k) {
+      f.style.transition = 'none'; f.style.width = '0'; void f.offsetWidth; f.style.transition = '';
+      var w = f.dataset.w || f.dataset.prog;
+      timers.push(setTimeout(function () { f.style.width = w + '%'; }, reduce ? 0 : 400 + k * 160));
+    });
+    s.querySelectorAll('.count').forEach(function (el, k) { countUp(el, 350 + k * 110); });
+    s.querySelectorAll('[data-cycle]').forEach(function (box) {
+      var items = box.querySelectorAll('[data-ci]'), k = 0, ms = +box.dataset.cycle || 1600;
+      if (!items.length) return;
+      function lit() { items.forEach(function (it, j) { it.classList.toggle('lit', j === k); }); k = (k + 1) % items.length; }
+      lit();
+      if (!reduce) { var iv = setInterval(lit, ms); timers.push({ iv: iv }); }
+    });
+  }
+  var _clear = function () { timers.forEach(function (t) { if (t && t.iv) clearInterval(t.iv); else clearTimeout(t); }); timers = []; };
+
+  function go(n) {
+    if (n < 0 || n >= slides.length) return;
+    var old = slides[i];
+    if (old.dataset.journey) engines[old.dataset.journey].stop();
+    if (old.dataset.sim && SIM[old.dataset.sim]) SIM[old.dataset.sim].leave();
+    _clear();
+    old.classList.remove('active');
+    dots[i].classList.remove('active');
+    i = n;
+    var s = slides[i];
+    s.classList.add('active');
+    void s.offsetWidth;
+    dots[i].classList.add('active');
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    animate(s);
+    if (s.dataset.journey) engines[s.dataset.journey].start();
+    if (s.dataset.sim && SIM[s.dataset.sim]) SIM[s.dataset.sim].enter();
+  }
+
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') { go(0); }
+    if (e.key === 'End') { go(slides.length - 1); }
+    if (e.key === 'f') {
+      try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(function () {}); } catch (err) {}
+    }
+  });
+  document.getElementById('stage').addEventListener('click', function (e) {
+    if (e.target.closest('a, button, .lane, .jbody, .xsim')) return;
+    go(i + 1);
+  });
+
+  function fit() {
+    var stage = document.getElementById('stage');
+    var s = Math.min(window.innerWidth / 1280, (window.innerHeight - 40) / 720) * 0.92;
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  go(0);
+})();
+
+</script>
+
+</body></html>

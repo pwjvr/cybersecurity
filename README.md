@@ -1,2 +1,2 @@
 # cybersecurity
-Cybersecurity adequacy in the age of ai
+Cybersecurity adequacy in the age of AI
